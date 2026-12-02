@@ -60,6 +60,8 @@
             {
               'puik-modal__dialogPanelContainer__dialogPanel__content--with-footer':
                 hasFooter,
+              'puik-modal__dialogPanelContainer__dialogPanel__content--overflow-visible':
+                contentOverflowVisible,
             },
           ]"
         >
@@ -142,6 +144,7 @@ const props = withDefaults(defineProps<ModalProps>(), {
   disabledMainButton: false,
   disabledSecondButton: false,
   disabledSideButton: false,
+  contentOverflowVisible: false,
 });
 const emit = defineEmits(modalEmits);
 

@@ -41,6 +41,12 @@ outline: deep
       description: 'Sets the text of the side button'
     },
     {
+      prop: 'contentOverflowVisible',
+      type: 'boolean',
+      default: 'false',
+      description: 'Lets the content overflow the modal instead of scrolling, so a dropdown or a popover opened from the content is not clipped. The content no longer scrolls when it is taller than the modal'
+    },
+    {
       prop: 'isOpen',
       type: 'boolean',
       default: false,
