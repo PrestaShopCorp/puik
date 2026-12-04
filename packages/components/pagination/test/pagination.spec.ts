@@ -1,5 +1,5 @@
 import { nextTick, ref } from 'vue';
-import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
+import { mount, ComponentMountingOptions, VueWrapper, DOMWrapper } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
 import { useLocale } from '@prestashopcorp/puik-locale';
 import { PuikPagination, PuikPaginationVariants, PuikOption, PaginationProps } from '@prestashopcorp/puik-components';
@@ -220,7 +220,7 @@ describe('Pagination tests', () => {
     });
 
     const buttons = findButtons();
-    const getAriaCurrent = (button) => button.attributes('aria-current');
+    const getAriaCurrent = (button: DOMWrapper<Element>) => button.attributes('aria-current');
 
     // Click first pager button
     const firstPagerButton = buttons[0];
