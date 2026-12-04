@@ -1,59 +1,145 @@
+import js from '@eslint/js';
+import tseslint from 'typescript-eslint';
 import vue from 'eslint-plugin-vue';
+import globals from 'globals';
 import typescriptParser from '@typescript-eslint/parser';
-import vueParser from 'vue-eslint-parser';
 
+/**
+ * Lint rules, first tier.
+ *
+ * Everything reported as `error` already passes on `main`, so an error here is
+ * a regression introduced by the change under review.
+ * Everything reported as `warn` is debt the repository already carries (see the
+ * comments below): visible, but it does not block CI.
+ */
 export default [
   {
     ignores: [
-      '!.*',
-      'pnpm-lock.yaml',
-      'node_modules',
-      'dist',
-      'coverage',
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/coverage/**',
       '**/storybook-static/**',
-      '**/.vitepress/cache',
-      '**/*.d.ts'
+      '**/.vitepress/cache/**',
+      'pnpm-lock.yaml'
     ]
   },
+
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  // `flat/recommended` reports every eslint-plugin-vue rule at `warn`, the
+  // formatting ones included (indentation, attributes per line). They stay at
+  // `warn` until the repository is reformatted in one pass.
+  ...vue.configs['flat/recommended'],
+
+  {
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
+      globals: { ...globals.browser, ...globals.node }
+    },
+    rules: {
+      // TypeScript already checks that identifiers exist, and does it better
+      // than the core rule (typescript-eslint recommends turning it off).
+      'no-undef': 'off',
+      // An argument prefixed with `_` is unused on purpose (a signature imposed
+      // by a callback); so is a key dropped through `...rest`.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }
+      ]
+    }
+  },
+
   {
     files: ['**/*.vue'],
     languageOptions: {
-      parser: vueParser,
       parserOptions: {
         parser: typescriptParser,
         ecmaVersion: 'latest',
         sourceType: 'module',
-        extraFileExtensions: ['.vue'],
-        project: ['./tsconfig.eslint.json']
+        extraFileExtensions: ['.vue']
       }
-    },
-    plugins: {
-      vue
-    },
+    }
+  },
+
+  // ---------------------------------------------------------------------------
+  // Known debt: these rules are right, but the repository does not pass them
+  // yet. The counts are the ones measured when PR #553 was opened.
+  // ---------------------------------------------------------------------------
+  {
     rules: {
-      'vue/require-default-prop': 'warn',
-      'vue/no-unused-vars': 'error'
+      // 164 occurrences, mostly in web-components and the oldest components.
+      // To be typed component by component.
+      '@typescript-eslint/no-explicit-any': 'warn',
+      // 17 occurrences: ternaries used as statements (`cond ? a = 1 : a = 2`).
+      // To be rewritten as `if/else` as the files get touched.
+      '@typescript-eslint/no-unused-expressions': 'warn'
+    }
+  },
+
+  // ---------------------------------------------------------------------------
+  // Design system conventions
+  // ---------------------------------------------------------------------------
+  {
+    files: ['packages/components/**/*.vue'],
+    rules: {
+      // All of a component's CSS lives in packages/theme/src/puik-<name>.css:
+      // a <style> block in an SFC bypasses the theme and is not published with
+      // it. No component has one today.
+      'vue/no-restricted-block': [
+        'error',
+        {
+          element: 'style',
+          message:
+            'No <style> in a component: CSS belongs in packages/theme/src/puik-<name>.css.'
+        }
+      ]
     }
   },
   {
-    files: ['**/*.ts'],
-    languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
-        ecmaVersion: 'latest',
-        sourceType: 'module'
-      }
-    },
+    files: ['packages/**/*.vue', 'packages/**/*.ts'],
     rules: {
-      '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/restrict-template-expressions': 'off',
-      '@typescript-eslint/strict-boolean-expressions': 'off',
-      '@typescript-eslint/consistent-type-definitions': 'off',
-      '@typescript-eslint/consistent-type-assertions': 'off',
-      '@typescript-eslint/restrict-plus-operands': 'off',
-      'no-template-curly-in-string': 'off'
+      // Colours are CSS variables defined in packages/theme/src/theme.css.
+      // A hardcoded hex value escapes the theme and the colour modes.
+      // 4 occurrences today, hence `warn`.
+      'no-restricted-syntax': [
+        'warn',
+        {
+          selector:
+            'Literal[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
+          message:
+            'No hardcoded hex colour: use a CSS variable from packages/theme/src/theme.css.'
+        }
+      ],
+      'vue/no-restricted-syntax': [
+        'warn',
+        {
+          selector:
+            'VLiteral[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
+          message:
+            'No hardcoded hex colour: use a CSS variable from packages/theme/src/theme.css.'
+        }
+      ]
+    }
+  },
+
+  // ---------------------------------------------------------------------------
+  // Per-location exceptions
+  // ---------------------------------------------------------------------------
+  {
+    // Components internal to the documentation site: these are pages, not
+    // published components, and their names follow the site's sections.
+    files: ['docs/**/*.vue'],
+    rules: {
+      'vue/multi-word-component-names': 'off'
+    }
+  },
+  {
+    // CommonJS files (Hygen generator, tooling configuration).
+    files: ['**/*.cjs'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: globals.node
     }
   }
 ];

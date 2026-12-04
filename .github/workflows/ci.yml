@@ -14,6 +14,8 @@ jobs:
     steps:
       - name: Checkout 🛎
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -45,6 +47,21 @@ jobs:
 
       - name: Run linter 👀
         run: pnpm lint
+
+      - name: Typecheck sources and tests 🔍
+        run: pnpm typecheck
+
+      # Les stories ne compilent pas encore : elles utilisent `as Meta` au lieu
+      # de `as Meta<typeof MonComposant>`, ce que Storybook 10 refuse.
+      # Visible sans bloquer tant que les 34 fichiers n'ont pas été repris.
+      - name: Typecheck stories (non bloquant) 🔍
+        continue-on-error: true
+        run: pnpm typecheck:stories
+
+      - name: Check for a changeset 🦋
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          pnpm exec changeset status --since=origin/main
 
       - name: Run tests 🧪
         run: pnpm coverage

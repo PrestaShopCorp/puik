@@ -19,11 +19,11 @@ export function factoryMenu(
   });
 }
 
-export const getMenu = (wrapper) => wrapper.find('.puik-menu');
-export const getMenuTrigger = (wrapper) => wrapper.find('.puik-menu__trigger');
-export const getMenuContent = (wrapper) => wrapper.find('.puik-menu__content');
+export const getMenu = (wrapper: VueWrapper<any>) => wrapper.find('.puik-menu');
+export const getMenuTrigger = (wrapper: VueWrapper<any>) => wrapper.find('.puik-menu__trigger');
+export const getMenuContent = (wrapper: VueWrapper<any>) => wrapper.find('.puik-menu__content');
 
-export const showMenu = async (wrapper) => {
+export const showMenu = async (wrapper: VueWrapper<any>) => {
   getMenuTrigger(wrapper).trigger('click');
   return nextTick();
 };
@@ -104,6 +104,6 @@ describe('Menu tests', () => {
     `);
     await showMenu(wrapper);
     const content = getMenuContent(wrapper);
-    expect(content.element.style.maxHeight).toBe(maxHeight);
+    expect((content.element as HTMLElement).style.maxHeight).toBe(maxHeight);
   });
 });

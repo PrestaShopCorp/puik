@@ -30,8 +30,8 @@
     "preview:storybook": "pnpm --filter @prestashopcorp/puik-docs preview",
     "preview:playground": "pnpm --filter @prestashopcorp/puik-playground preview",
     "type-check:playground": "pnpm --filter @prestashopcorp/puik-playground type-check",
-    "lint": "eslint . --ext .vue,.js,.ts",
-    "lint:fix": "eslint --fix . --ext .vue,.js,.ts",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
     "lint:staged": "lint-staged",
     "chromatic": "chromatic",
     "component": "hygen component new",
@@ -40,7 +40,10 @@
     "preinstall": "npx only-allow pnpm -y",
     "update:patch": "ncu -u --target patch && pnpm -r --filter './packages/*' --filter './docs/*' --filter './playground' exec ncu -u --target patch && pnpm install -r",
     "update:minor": "ncu -u --target minor && pnpm -r --filter './packages/*' --filter './docs/*' --filter './playground' exec ncu -u --target minor && pnpm install -r",
-    "update:major": "ncu -u --target major && pnpm -r --filter './packages/*' --filter './docs/*' --filter './playground' exec ncu -u --target major && pnpm install -r"
+    "update:major": "ncu -u --target major && pnpm -r --filter './packages/*' --filter './docs/*' --filter './playground' exec ncu -u --target major && pnpm install -r",
+    "test:ci": "vitest run",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
+    "typecheck:stories": "vue-tsc --noEmit -p tsconfig.stories.json"
   },
   "config": {
     "commitizen": {
@@ -68,6 +71,7 @@
     "@changesets/cli": "^2.30.0",
     "@commitlint/cli": "^18.6.1",
     "@commitlint/config-conventional": "^18.6.3",
+    "@eslint/js": "^9.39.4",
     "@faker-js/faker": "^8.4.1",
     "@rollup/plugin-node-resolve": "^15.3.1",
     "@types/node": "^20.19.39",
@@ -80,11 +84,9 @@
     "concurrently": "^9.2.1",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^9.39.4",
-    "eslint-define-config": "^2.1.0",
-    "eslint-plugin-es5": "^1.5.0",
-    "eslint-plugin-unicorn": "^58.0.0",
     "eslint-plugin-vue": "^10.8.0",
     "fast-glob": "^3.3.3",
+    "globals": "^16.2.0",
     "husky": "^8.0.3",
     "hygen": "^6.2.11",
     "jsdom": "^23.2.0",
@@ -92,11 +94,13 @@
     "npm-check-updates": "^18.3.1",
     "sass": "^1.99.0",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.58.1",
     "vite": "^6.4.5",
     "vite-plugin-dts": "^4.5.4",
     "vitest": "^1.6.1",
     "vue": "^3.5.32",
-    "vue-eslint-parser": "^10.4.0"
+    "vue-eslint-parser": "^10.4.0",
+    "vue-tsc": "^2.2.10"
   },
   "pnpm": {
     "overrides": {

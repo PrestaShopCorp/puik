@@ -5,14 +5,14 @@
       :items="props.attributes"
       :expandable="false"
       :selectable="false"
-      :searchBar="false"
-      :fullWidth="true"
-      :stickyFirstCol="false"
-      :stickyLastCol="false"
+      :search-bar="false"
+      :full-width="true"
+      :sticky-first-col="false"
+      :sticky-last-col="false"
     >
       <template #item-type="{ item }">
         <puik-badge
-        variant="info"
+          variant="info"
         >
           <details v-if="item.details">
             <summary>
@@ -31,7 +31,6 @@
 
 <script setup lang="ts">
 import type { PuikTableHeader } from '@prestashopcorp/puik-components'
-import { ref } from 'vue';
 
 const props = defineProps<{
   attributes: Record<string, any>[]

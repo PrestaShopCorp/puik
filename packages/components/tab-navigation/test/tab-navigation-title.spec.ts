@@ -98,7 +98,7 @@ describe('TabNavigationTitle with `to` prop (Vue Router integration)', () => {
 </puik-tab-navigation>
 `;
 
-  const mountWithRouter = (initialPath: string) => {
+  const mountWithRouter = () => {
     const router = createTestRouter();
     const w = mount({
       components: {
@@ -112,7 +112,7 @@ describe('TabNavigationTitle with `to` prop (Vue Router integration)', () => {
   };
 
   it('should have --selected on the tab whose `to` matches the current route exactly', async () => {
-    const { router, w } = mountWithRouter('/dashboard');
+    const { router, w } = mountWithRouter();
     router.push('/dashboard');
     await flushPromises();
 
@@ -122,7 +122,7 @@ describe('TabNavigationTitle with `to` prop (Vue Router integration)', () => {
   });
 
   it('should keep parent tab --selected when a child route is active', async () => {
-    const { router, w } = mountWithRouter('/');
+    const { router, w } = mountWithRouter();
     router.push('/tools/list');
     await flushPromises();
 
@@ -132,7 +132,7 @@ describe('TabNavigationTitle with `to` prop (Vue Router integration)', () => {
   });
 
   it('should not have --selected when the current route does not match', async () => {
-    const { router, w } = mountWithRouter('/');
+    const { router, w } = mountWithRouter();
     router.push('/dashboard');
     await flushPromises();
 
@@ -141,7 +141,7 @@ describe('TabNavigationTitle with `to` prop (Vue Router integration)', () => {
   });
 
   it('should navigate to the `to` route when the tab is clicked', async () => {
-    const { router, w } = mountWithRouter('/');
+    const { router, w } = mountWithRouter();
     router.push('/dashboard');
     await flushPromises();
 
