@@ -72,6 +72,7 @@ export default defineConfig({
           { text: 'Tag', link: '/vue-components/tag' },
           { text: 'Textarea', link: '/vue-components/textarea' },
           { text: 'Tooltip', link: '/vue-components/tooltip' },
+          // hygen:vue-components — `pnpm component` appends new entries here, move them back into alphabetical order
         ]
       },
       {
