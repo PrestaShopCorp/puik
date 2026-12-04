@@ -5,12 +5,12 @@ import globals from 'globals';
 import typescriptParser from '@typescript-eslint/parser';
 
 /**
- * Palier 1 des règles de lint.
+ * Lint rules, first tier.
  *
- * Tout ce qui est en `error` passe au vert sur `main` : une erreur signalée ici
- * est une régression introduite par la modification en cours.
- * Tout ce qui est en `warn` signale une dette déjà présente dans le dépôt
- * (voir les commentaires ci-dessous) : visible, mais ne bloque pas la CI.
+ * Everything reported as `error` already passes on `main`, so an error here is
+ * a regression introduced by the change under review.
+ * Everything reported as `warn` is debt the repository already carries (see the
+ * comments below): visible, but it does not block CI.
  */
 export default [
   {
@@ -26,9 +26,9 @@ export default [
 
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  // `flat/recommended` place toutes les règles d'eslint-plugin-vue en `warn`,
-  // y compris les règles de mise en forme (indentation, attributs par ligne).
-  // Elles restent en `warn` tant que le dépôt n'a pas été reformaté en une fois.
+  // `flat/recommended` reports every eslint-plugin-vue rule at `warn`, the
+  // formatting ones included (indentation, attributes per line). They stay at
+  // `warn` until the repository is reformatted in one pass.
   ...vue.configs['flat/recommended'],
 
   {
@@ -38,11 +38,11 @@ export default [
       globals: { ...globals.browser, ...globals.node }
     },
     rules: {
-      // TypeScript vérifie déjà l'existence des identifiants, et le fait mieux
-      // que la règle core (recommandation officielle de typescript-eslint).
+      // TypeScript already checks that identifiers exist, and does it better
+      // than the core rule (typescript-eslint recommends turning it off).
       'no-undef': 'off',
-      // Un argument préfixé `_` est inutilisé volontairement (signature imposée
-      // par un callback) ; une clé écartée par `...rest` l'est aussi.
+      // An argument prefixed with `_` is unused on purpose (a signature imposed
+      // by a callback); so is a key dropped through `...rest`.
       '@typescript-eslint/no-unused-vars': [
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true }
@@ -63,35 +63,35 @@ export default [
   },
 
   // ---------------------------------------------------------------------------
-  // Dette connue : ces règles sont justes, mais le dépôt ne passe pas encore.
-  // Le compteur indiqué est celui mesuré à l'ouverture de la PR #553.
+  // Known debt: these rules are right, but the repository does not pass them
+  // yet. The counts are the ones measured when PR #553 was opened.
   // ---------------------------------------------------------------------------
   {
     rules: {
-      // 158 occurrences, surtout dans web-components et les composants les plus
-      // anciens. À typer composant par composant.
+      // 164 occurrences, mostly in web-components and the oldest components.
+      // To be typed component by component.
       '@typescript-eslint/no-explicit-any': 'warn',
-      // 17 occurrences : des ternaires utilisés comme instruction
-      // (`cond ? a = 1 : a = 2`). À réécrire en `if/else` au fil des passages.
+      // 17 occurrences: ternaries used as statements (`cond ? a = 1 : a = 2`).
+      // To be rewritten as `if/else` as the files get touched.
       '@typescript-eslint/no-unused-expressions': 'warn'
     }
   },
 
   // ---------------------------------------------------------------------------
-  // Conventions du design system
+  // Design system conventions
   // ---------------------------------------------------------------------------
   {
     files: ['packages/components/**/*.vue'],
     rules: {
-      // Tout le CSS d'un composant vit dans packages/theme/src/puik-<nom>.css :
-      // un bloc <style> dans un SFC court-circuite le thème et n'est pas
-      // publié avec lui. Aucun composant n'en a aujourd'hui.
+      // All of a component's CSS lives in packages/theme/src/puik-<name>.css:
+      // a <style> block in an SFC bypasses the theme and is not published with
+      // it. No component has one today.
       'vue/no-restricted-block': [
         'error',
         {
           element: 'style',
           message:
-            'Pas de <style> dans un composant : le CSS va dans packages/theme/src/puik-<nom>.css.'
+            'No <style> in a component: CSS belongs in packages/theme/src/puik-<name>.css.'
         }
       ]
     }
@@ -99,17 +99,16 @@ export default [
   {
     files: ['packages/**/*.vue', 'packages/**/*.ts'],
     rules: {
-      // Les couleurs sont des variables CSS définies dans
-      // packages/theme/src/theme.css. Une valeur hexadécimale en dur échappe
-      // au thème et aux modes de couleur.
-      // 8 occurrences aujourd'hui, d'où le `warn`.
+      // Colours are CSS variables defined in packages/theme/src/theme.css.
+      // A hardcoded hex value escapes the theme and the colour modes.
+      // 4 occurrences today, hence `warn`.
       'no-restricted-syntax': [
         'warn',
         {
           selector:
             'Literal[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
           message:
-            'Pas de couleur hexadécimale en dur : utiliser une variable CSS de packages/theme/src/theme.css.'
+            'No hardcoded hex colour: use a CSS variable from packages/theme/src/theme.css.'
         }
       ],
       'vue/no-restricted-syntax': [
@@ -118,25 +117,25 @@ export default [
           selector:
             'VLiteral[value=/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/]',
           message:
-            'Pas de couleur hexadécimale en dur : utiliser une variable CSS de packages/theme/src/theme.css.'
+            'No hardcoded hex colour: use a CSS variable from packages/theme/src/theme.css.'
         }
       ]
     }
   },
 
   // ---------------------------------------------------------------------------
-  // Exceptions par emplacement
+  // Per-location exceptions
   // ---------------------------------------------------------------------------
   {
-    // Composants internes au site de documentation : ce sont des pages, pas des
-    // composants publiés, et leurs noms suivent ceux des sections du site.
+    // Components internal to the documentation site: these are pages, not
+    // published components, and their names follow the site's sections.
     files: ['docs/**/*.vue'],
     rules: {
       'vue/multi-word-component-names': 'off'
     }
   },
   {
-    // Fichiers CommonJS (générateur Hygen, configuration d'outils).
+    // CommonJS files (Hygen generator, tooling configuration).
     files: ['**/*.cjs'],
     languageOptions: {
       sourceType: 'commonjs',
