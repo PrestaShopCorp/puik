@@ -235,6 +235,22 @@ Published packages: `puik-components`, `puik-theme`, `puik-web-components`,
 `puik-resolver`, `puik`. `puik-locale` and `puik-utils` are private and bundled
 into the others. See [RELEASE.md](RELEASE.md) for what happens next.
 
+### Shared tooling
+
+`.claude/` is versioned and shared, so a fix to one of these helps everyone:
+
+- `/new-component <name>` — scaffolds a component and walks through the eleven
+  places it has to exist;
+- `/figma-check <url>` — compares a component against the design kit and lists
+  the gaps, without changing anything;
+- `/release-prep` — reports what a release would publish, and which changes
+  have no changeset;
+- a `design-system-review` agent for the conventions no linter can check.
+
+Adding the `claude-review` label to a pull request asks for the same kind of
+review in CI. It is opt-in, and it stays inert until the repository has the
+credentials — see `.github/workflows/claude-review.yml`.
+
 ### Before you mark a PR ready
 
 ```sh

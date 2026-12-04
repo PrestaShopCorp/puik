@@ -138,6 +138,30 @@ A component change is not finished until both surfaces are updated:
   a live demo component under `.vitepress/theme/components/`, and the
   `attributes` array feeding the props table.
 
+## Figma
+
+The source of truth for how a component looks is the **PUiK: PrestaShop Core
+Design Kit** in Figma. Design issues in this repository link straight to a node
+in it (`[Design] [Snackbar] …` and friends), and that link is the specification
+— the issue text is a summary of it.
+
+When a change starts from a design:
+
+- Read the design with the Figma MCP server's `get_design_context`, and pull
+  `get_variable_defs` for the variables. **Do not work from a screenshot**: it
+  loses the variant matrix, the exact spacing and the variable names, which is
+  all of what you need.
+- Measure against the parent frame, not the isolated node. One node's padding
+  tells you about that instance; the frame tells you the rule.
+- Figma variables map onto the tokens in `packages/theme/src/theme.css`. If the
+  design uses a color that has no token, that is a design-system decision to
+  raise — not a hex value to paste into a component stylesheet.
+- The design can be ahead of the code, and sometimes behind it. When they
+  disagree, say which you think is stale rather than silently picking one.
+
+`/figma-check <url>` runs this comparison and reports the gaps without changing
+anything.
+
 ## Commits, branches, releases
 
 - Branches: `feat/short-description`, `fix/short-description`.
@@ -159,6 +183,22 @@ A component change is not finished until both surfaces are updated:
 - `pnpm lint` enforces only two Vue rules today; passing it says very little.
 - `packages/tailwind-preset` no longer exists — it was dropped in v2.6.0,
   although some docs still mention it.
+
+## Tooling in this repository
+
+`.claude/` holds shared, versioned helpers — they are part of the repository,
+so a fix to one benefits everybody:
+
+| | |
+| --- | --- |
+| `/new-component <name>` | Scaffolds a component and walks through the eleven places it has to exist. |
+| `/figma-check <url>` | Compares a component against the design kit and lists the gaps. Read-only. |
+| `/release-prep [check\|bump]` | Reports what a release would publish, and which changes have no changeset. |
+| `design-system-review` agent | Reviews a change against the conventions no linter can check. |
+
+`.github/workflows/claude-review.yml` runs the same kind of review on a pull
+request when it is labelled `claude-review`. It is opt-in and stays inert
+unless the repository has the credentials for it.
 
 ## Before opening a PR
 
