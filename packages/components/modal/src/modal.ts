@@ -23,6 +23,7 @@ export interface ModalProps {
   disabledMainButton?: boolean
   disabledSecondButton?: boolean
   disabledSideButton?: boolean
+  contentOverflowVisible?: boolean
   isOpen?: boolean
   variant?: `${PuikModalVariants}`
   size?: `${PuikModalSizes}`

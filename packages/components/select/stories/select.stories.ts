@@ -305,6 +305,32 @@ export default {
         category: 'Common'
       }
     },
+    prependInputIconClass: {
+      control: 'text',
+      description: 'Sets a class on the prepended icon (e.g. a text color utility)',
+      table: {
+        defaultValue: {
+          summary: 'none'
+        },
+        type: {
+          summary: 'string'
+        },
+        category: 'Common'
+      }
+    },
+    inlineDropdown: {
+      control: 'boolean',
+      description: 'Renders the dropdown in the document flow instead of floating over the content, so the parent grows with it (e.g. a select inside a modal, where a floating dropdown is clipped)',
+      table: {
+        defaultValue: {
+          summary: 'false'
+        },
+        type: {
+          summary: 'boolean'
+        },
+        category: 'Common'
+      }
+    },
     open: {
       control: 'boolean',
       description: 'Controls the opening of the select dropdown',
@@ -424,6 +450,8 @@ select-error-{dataTest}
     error: '',
     autocomplete: 'off',
     prependInputIcon: '',
+    prependInputIconClass: '',
+    inlineDropdown: false,
     open: false,
     zIndex: 10,
     dataTest: 'data-test'

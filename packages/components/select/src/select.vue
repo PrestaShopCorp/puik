@@ -46,6 +46,7 @@
         >
           <PuikIcon
             v-if="props.prependInputIcon"
+            :class="props.prependInputIconClass"
             :is-disabled="props.disabled"
             :icon="props.prependInputIcon"
           />
@@ -100,6 +101,7 @@
               #prepend
             >
               <PuikIcon
+                :class="props.prependInputIconClass"
                 :is-disabled="props.disabled"
                 :icon="props.prependInputIcon"
               />
@@ -156,6 +158,7 @@
           #prepend
         >
           <PuikIcon
+            :class="props.prependInputIconClass"
             :is-disabled="props.disabled"
             :icon="props.prependInputIcon"
           />
@@ -208,6 +211,7 @@
           #prepend
         >
           <PuikIcon
+            :class="props.prependInputIconClass"
             :is-disabled="props.disabled"
             :icon="props.prependInputIcon"
           />
@@ -226,7 +230,8 @@
         :style="{ 'z-index': props.zIndex }"
         :class="[
           'puik-select-dropdown',
-          { 'puik-select-dropdown--up': positionDropdownUp }
+          { 'puik-select-dropdown--up': positionDropdownUp },
+          { 'puik-select-dropdown--inline': props.inlineDropdown }
         ]"
         role="listbox"
         :aria-multiselectable="props.multiSelect"
@@ -358,6 +363,7 @@ const props = withDefaults(defineProps<SelectProps>(), {
   optionTagIconKey: 'tagIcon',
   multiSelect: false,
   open: false,
+  inlineDropdown: false,
   autocomplete: 'off',
   zIndex: 10
 });
@@ -388,6 +394,7 @@ const measureInputText = async () => {
 watch(selectedSingleOption, measureInputText, { immediate: true });
 
 const handleDropdownPosition = () => {
+  if (props.inlineDropdown) return;
   nextTick(() => {
     const selectElement = document.querySelector(`#${props.id}`);
     const dropdownElement = document.querySelector(`#dropdown-${props.id}`);

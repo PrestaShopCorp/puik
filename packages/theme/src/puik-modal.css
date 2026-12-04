@@ -77,6 +77,10 @@
   @apply overflow-hidden overflow-y-auto flex flex-1 text-primary-800;
 }
 
+.puik-modal__dialogPanelContainer__dialogPanel__content--overflow-visible {
+  @apply overflow-visible;
+}
+
 .puik-modal__dialogPanelContainer__dialogPanel__content--with-footer {
   @apply mb-[56px];
 }
