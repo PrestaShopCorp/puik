@@ -1,0 +1,62 @@
+# Opt-in Claude review of a pull request.
+#
+# It runs only when someone adds the `claude-review` label, so it never fires
+# on its own and costs nothing on the pull requests that do not want it.
+# Remove the label and add it again to ask for a second pass.
+#
+# Setup, once, before this does anything:
+#   1. install the Claude GitHub App on the repository;
+#   2. add an `ANTHROPIC_API_KEY` repository secret;
+#   3. create the `claude-review` label.
+# Until then the job starts and exits immediately — it does not fail the PR.
+#
+# Note: on a public repository, pull requests opened from a fork do not receive
+# secrets, so this review does not run on external contributions.
+
+name: Claude review
+
+on:
+  pull_request:
+    types: [labeled]
+
+jobs:
+  review:
+    if: github.event.label.name == 'claude-review'
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+
+    steps:
+      - name: Check the credentials are configured
+        id: guard
+        env:
+          HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          if [ "$HAS_KEY" = "true" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::ANTHROPIC_API_KEY is not set — skipping the Claude review."
+          fi
+
+      - name: Checkout
+        if: steps.guard.outputs.configured == 'true'
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Review
+        if: steps.guard.outputs.configured == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: 'https://github.com/anthropics/claude-plugins-official.git'
+          plugins: 'code-review@claude-plugins-official'
+          prompt: '/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}'
+          # Without this the inline-comment MCP server is not started and
+          # nothing is posted back to the pull request.
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'

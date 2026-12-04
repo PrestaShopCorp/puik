@@ -29,3 +29,8 @@ components.d.ts
 # Ignore the Gemini config
 GEMINI.md
 .gemini
+
+# .claude/ is versioned (shared commands and agents), but what Claude Code
+# writes there per machine is not
+.claude/worktrees/
+.claude/settings.local.json
