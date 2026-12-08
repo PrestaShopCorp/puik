@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="selectRef"
     v-on-click-outside="closeOptions"
     :class="[
       'puik-select',
@@ -376,6 +377,9 @@ const selectAllIndeterminate = ref(false);
 const positionDropdownUp = ref(false);
 
 const inputMeasureRef = ref<HTMLSpanElement>();
+const selectRef = ref<HTMLElement>();
+// The document or the shadow root the select is rendered in
+const getRoot = () => (selectRef.value?.getRootNode() ?? document) as Document | ShadowRoot;
 const inputTextWidth = ref(0);
 
 const measureInputText = async () => {
@@ -389,8 +393,8 @@ watch(selectedSingleOption, measureInputText, { immediate: true });
 
 const handleDropdownPosition = () => {
   nextTick(() => {
-    const selectElement = document.querySelector(`#${props.id}`);
-    const dropdownElement = document.querySelector(`#dropdown-${props.id}`);
+    const selectElement = getRoot().querySelector(`#${props.id}`);
+    const dropdownElement = getRoot().querySelector(`#dropdown-${props.id}`);
     if (dropdownElement && selectElement && openRef.value) {
       isDropdownBelowViewport(selectElement, dropdownElement) ? positionDropdownUp.value = true : positionDropdownUp.value = false;
     }
@@ -531,8 +535,8 @@ const deselectOption = (option: OptionType) => {
 const activeIndex = ref(-1);
 
 const handleKeyDown = (event: KeyboardEvent) => {
-  const options = document.querySelectorAll(`#dropdown-${props.id} .puik-option:not(.puik-option--disabled)`);
-  const activeElement = document.activeElement as HTMLElement;
+  const options = getRoot().querySelectorAll(`#dropdown-${props.id} .puik-option:not(.puik-option--disabled)`);
+  const activeElement = getRoot().activeElement as HTMLElement;
   activeIndex.value = Array.from(options).indexOf(activeElement);
 
   if (event.key === 'ArrowDown') {
