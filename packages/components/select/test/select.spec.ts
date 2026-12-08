@@ -623,4 +623,28 @@ describe('Select tests', () => {
     });
     expect(wrapper.findAll('input[role="combobox"]').length).toBe(1);
   });
+
+  it('should focus the next option with the arrow key inside a shadow root', async () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const shadowRoot = host.attachShadow({ mode: 'open' });
+    const container = document.createElement('div');
+    shadowRoot.appendChild(container);
+    factory(
+      {
+        id: 'test-select-id',
+        modelValue: selectedOptions,
+        options: [{ label: 'Option 1', value: '1' }, { label: 'Option 2', value: '2' }],
+        open: true
+      },
+      { attachTo: container }
+    );
+    await nextTick();
+
+    await wrapper.find('.puik-select').trigger('keydown', { key: 'ArrowDown' });
+
+    expect(shadowRoot.activeElement).toBe(wrapper.findAll('.puik-option')[0].element);
+    wrapper.unmount();
+    host.remove();
+  });
 });
