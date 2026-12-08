@@ -137,4 +137,30 @@ describe('TabNavigation tests', () => {
     expect(handleChangeActiveTab).toHaveBeenCalled();
     expect(handleChangeActiveTab).toHaveBeenCalledWith(1);
   });
+
+  it('should select the next tab with the arrow key inside a shadow root', async () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const container = document.createElement('div');
+    host.attachShadow({ mode: 'open' }).appendChild(container);
+    factory(
+      `
+      <puik-tab-navigation name="shadow-example">
+        <puik-tab-navigation-group-titles aria-label="aria-label-example">
+          <puik-tab-navigation-title :position="1">title 1</puik-tab-navigation-title>
+          <puik-tab-navigation-title :position="2">title 2</puik-tab-navigation-title>
+        </puik-tab-navigation-group-titles>
+      </puik-tab-navigation>
+    `,
+      { attachTo: container }
+    );
+
+    await getTabNavigationHtml().trigger('keyup', { key: 'ArrowRight' });
+    await wrapper.vm.$nextTick();
+
+    expect(getTabNavigationComponent().emitted('change-active-tab')).toEqual([[2]]);
+    expect(getTabNavigationTitleHtml()[1].classes()).toContain('puik-tab-navigation__title--selected');
+    wrapper.unmount();
+    host.remove();
+  });
 });
