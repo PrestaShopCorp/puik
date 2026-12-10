@@ -445,18 +445,18 @@ describe('Table tests', () => {
       expect(headerCheckbox.length).toBe(1);
     });
     it('should have data-test attribute on each th', () => {
-      headers.forEach((header, index) => {
+      headers.forEach((header) => {
         const col = wrapper.findAll(
-          `[data-test="table-header-content-${dataTest}-${headers[index].value}"]`
+          `[data-test="table-header-content-${dataTest}-${header.value}"]`
         );
         expect(col.length).toBe(1);
       });
     });
     it('should have data-test attribute on sortable button', () => {
-      headers.forEach((header, index) => {
+      headers.forEach((header) => {
         if (header.sortable) {
           const col = wrapper.findAll(
-            `[data-test="table-header-sort-${dataTest}-${headers[index].value}"]`
+            `[data-test="table-header-sort-${dataTest}-${header.value}"]`
           );
           expect(col.length).toBe(1);
         }
@@ -467,7 +467,7 @@ describe('Table tests', () => {
       expect(tbody.length).toBe(1);
     });
     it('should have data-test attribute on each checkbox', () => {
-      defaultItems.forEach((item, index) => {
+      defaultItems.forEach((_item, index) => {
         const col = wrapper.findAll(
           `[data-test="table-body-checkbox-${index}-${dataTest}"]`
         );
@@ -475,7 +475,7 @@ describe('Table tests', () => {
       });
     });
     it('should have data-test attribute for each icon', () => {
-      defaultItems.forEach((item, index) => {
+      defaultItems.forEach((_item, index) => {
         const col = wrapper.findAll(
           `[data-test="table-body-icon-${index}-${dataTest}"]`
         );
@@ -483,8 +483,8 @@ describe('Table tests', () => {
       });
     });
     it('should have data-test attribute for each item', () => {
-      headers.forEach((header, index) => {
-        defaultItems.forEach((item, index) => {
+      headers.forEach((header) => {
+        defaultItems.forEach((_item, index) => {
           const col = wrapper.findAll(
             `[data-test="table-body-item-${index}-${header.value}-${dataTest}"]`
           );
