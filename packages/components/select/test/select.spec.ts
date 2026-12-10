@@ -211,6 +211,35 @@ describe('Select tests', () => {
     expect(wrapper.findComponent({ name: 'PuikIcon' }).exists()).toBe(true);
   });
 
+  it('should accept and use the prependInputIconClass prop', () => {
+    factory({
+      id: 'test-select-id',
+      modelValue: selectedOptions,
+      prependInputIcon: 'search',
+      prependInputIconClass: 'text-green-500'
+    });
+    expect(wrapper.find('.puik-input__prepend .puik-icon').classes()).toContain('text-green-500');
+  });
+
+  it('should accept and use the inlineDropdown prop', async () => {
+    factory({
+      id: 'test-select-id',
+      modelValue: selectedOptions,
+      inlineDropdown: true,
+      open: true
+    });
+    await nextTick();
+    expect(wrapper.find('.puik-select-dropdown').classes()).toContain('puik-select-dropdown--inline');
+  });
+
+  it('should not render an inline dropdown by default', () => {
+    factory({
+      id: 'test-select-id',
+      modelValue: selectedOptions
+    });
+    expect(wrapper.find('.puik-select-dropdown').classes()).not.toContain('puik-select-dropdown--inline');
+  });
+
   it('should accept and use the open prop', async () => {
     factory({
       id: 'test-select-id',

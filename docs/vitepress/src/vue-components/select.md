@@ -132,6 +132,18 @@ outline: deep
     description: 'Prepends a Material Symbols to the input (cf https://fonts.google.com/icons)'
   },
   {
+    prop: 'prependInputIconClass',
+    type: 'string',
+    default: 'undefined',
+    description: 'Sets a class on the prepended icon (e.g. a text color utility)'
+  },
+  {
+    prop: 'inlineDropdown',
+    type: 'boolean',
+    default: false,
+    description: 'Renders the dropdown in the document flow instead of floating over the content, so the parent grows with it (e.g. a select inside a modal, where a floating dropdown is clipped)'
+  },
+  {
     prop: 'open',
     type: 'boolean',
     default: false,

@@ -49,6 +49,16 @@
   @apply cursor-default text-ellipsis;
 }
 
+.puik-multi-select__input .puik-input__field,
+.puik-single-select__input .puik-input__field {
+  @apply caret-transparent;
+}
+
+.puik-multi-select__input .puik-input__field:not(:disabled),
+.puik-single-select__input .puik-input__field:not(:disabled) {
+  @apply cursor-default;
+}
+
 .puik-single-select__input--has-tag .puik-input__field {
   width: var(--puik-input-width, auto);
   @apply flex-none;
@@ -86,6 +96,10 @@
 
 .puik-select-dropdown--up {
   @apply transform translate-y-[calc(-100%-40px)];
+}
+
+.puik-select-dropdown--inline {
+  @apply static w-full mt-0.5;
 }
 
 .puik-select__error {

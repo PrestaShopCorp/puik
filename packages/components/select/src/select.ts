@@ -26,6 +26,8 @@ export interface SelectProps {
   error?: string
   autocomplete?: string
   prependInputIcon?: string
+  prependInputIconClass?: string
+  inlineDropdown?: boolean
   zIndex?: number
   dataTest?: string
 }

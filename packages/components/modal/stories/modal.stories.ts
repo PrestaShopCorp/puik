@@ -132,6 +132,14 @@ export default {
         defaultValue: { summary: false }
       }
     },
+    contentOverflowVisible: {
+      description: 'Lets the content overflow the modal instead of scrolling, so a dropdown or a popover opened from the content is not clipped. The content no longer scrolls when it is taller than the modal',
+      control: 'boolean',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: false }
+      }
+    },
     variant: {
       description:
         'Sets the style of the modal (use the PuikModalVariants enum)',
@@ -213,6 +221,7 @@ export enum PuikModalSizes {
     disabledMainButton: false,
     disabledSecondButton: false,
     disabledSideButton: false,
+    contentOverflowVisible: false,
     variant: PuikModalVariants.Feedback,
     size: PuikModalSizes.Small,
     dataTest: 'datatest-modal',
@@ -263,6 +272,7 @@ const Template: StoryFn = (args: Args) => {
       :disabled-main-button="args.disabledMainButton"
       :disabled-second-button="args.disabledSecondButton"
       :disabled-side-button="args.disabledSideButton"
+      :content-overflow-visible="args.contentOverflowVisible"
       :variant="args.variant"
       :size="args.size"
       :data-test="args.dataTest"
