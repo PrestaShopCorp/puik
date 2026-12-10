@@ -8,14 +8,15 @@ import { Puik<%= h.changeCase.pascal(name) %>, <%= h.changeCase.pascal(name) %>P
 describe('<%= h.changeCase.pascal(name) %> tests', () => {
   let wrapper: VueWrapper<any>;
   const factory = (
-    props: <%= h.changeCase.pascal(name) %>Props,
-    options: ComponentMountingOptions<typeof Puik<%= h.changeCase.pascal(name) %>>
+    props: <%= h.changeCase.pascal(name) %>Props = {},
+    options: ComponentMountingOptions<typeof Puik<%= h.changeCase.pascal(name) %>> = {}
   ) => {
     wrapper = mount(Puik<%= h.changeCase.pascal(name) %>, {
       props,
       ...options
     });
   };
+
   it('should be a vue instance', () => {
     factory();
     expect(wrapper).toBeTruthy();
