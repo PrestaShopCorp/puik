@@ -1,6 +1,7 @@
 <template>
   <div
     :id="name"
+    ref="tabNavigationRef"
     class="puik-tab-navigation"
     @keyup="handleKeysEvent"
   >
@@ -22,6 +23,7 @@ const props = withDefaults(defineProps<TabNavigationProps>(), {
 const emit = defineEmits<TabNavigationEmits>();
 
 const name = ref<string>(props.name);
+const tabNavigationRef = ref<HTMLElement>();
 const numberOfTabs = ref<number>(1);
 const currentPosition = ref<number>(props.defaultPosition);
 const keyEventDirection = ref<string | null>();
@@ -39,7 +41,7 @@ provide(currentTabKey, {
 });
 
 const selectNextTab = () => {
-  const tabNavigationInstance = document.querySelector(`#${name.value}`);
+  const tabNavigationInstance = tabNavigationRef.value;
   numberOfTabs.value =
     tabNavigationInstance?.querySelectorAll('[role="tab"]').length || 1;
 
@@ -57,7 +59,7 @@ const selectNextTab = () => {
 };
 
 const selectPreviousTab = () => {
-  const tabNavigationInstance = document.querySelector(`#${name.value}`);
+  const tabNavigationInstance = tabNavigationRef.value;
   numberOfTabs.value =
     tabNavigationInstance?.querySelectorAll('[role="tab"]').length || 1;
 
