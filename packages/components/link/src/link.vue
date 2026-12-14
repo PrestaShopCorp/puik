@@ -20,6 +20,7 @@
       v-if="props.target === PuikLinkTargetVariants.Blank"
       class="puik-link__target__icon"
       aria-hidden="true"
+      translate="no"
     >
       {{ TARGET_BLANK_ICON }}
     </span>

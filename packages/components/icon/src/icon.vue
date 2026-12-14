@@ -8,6 +8,7 @@
     }"
     :aria-label="computedAriaLabel"
     role="img"
+    translate="no"
     v-bind="dataTest ? { 'data-test': dataTest } : {}"
   >
     {{ icon }}

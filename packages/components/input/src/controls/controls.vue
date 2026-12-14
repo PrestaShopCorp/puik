@@ -7,7 +7,10 @@
       :aria-label="t('puik.input.increase')"
       @click="$emit('increase')"
     >
-      <span class="puik-input__controls__increment__icon">arrow_drop_up</span>
+      <span
+        class="puik-input__controls__increment__icon"
+        translate="no"
+      >arrow_drop_up</span>
     </button>
     <button
       type="button"
@@ -16,7 +19,10 @@
       :aria-label="t('puik.input.decrease')"
       @click="$emit('decrease')"
     >
-      <span class="puik-input__controls__decrement__icon">arrow_drop_down</span>
+      <span
+        class="puik-input__controls__decrement__icon"
+        translate="no"
+      >arrow_drop_down</span>
     </button>
   </div>
 </template>
