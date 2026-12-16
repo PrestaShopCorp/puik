@@ -41,7 +41,7 @@
     "cssnano": "^6.1.2",
     "postcss": "^8.5.35",
     "postcss-cli": "^11.0.1",
-    "tailwindcss": "^4.2.4",
-    "@tailwindcss/postcss": "^4.2.4"
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5"
   }
 }

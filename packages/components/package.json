@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@types/sortablejs": "^1.15.9",
-    "autoprefixer": "^10.4.27",
+    "autoprefixer": "^10.7.1",
     "cssnano": "^6.1.2",
     "embla-carousel-autoplay": "^8.6.0",
     "vue": "^3.5.47",
