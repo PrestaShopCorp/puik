@@ -47,6 +47,7 @@
       <span
         v-if="type === 'password'"
         class="puik-input__reveal-password"
+        translate="no"
         role="button"
         :aria-pressed="passwordIsVisible ? 'true' : 'false'"
         tabindex="0"

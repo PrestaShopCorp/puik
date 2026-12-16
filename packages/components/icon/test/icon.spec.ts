@@ -95,4 +95,9 @@ describe('Icon tests', () => {
     factory({ icon: 'check' });
     expect(findIcon().attributes('role')).toBe('img');
   });
+
+  it('should not be translated by the browser', () => {
+    factory({ icon: 'store' });
+    expect(findIcon().attributes('translate')).toBe('no');
+  });
 });

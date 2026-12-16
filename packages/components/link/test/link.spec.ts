@@ -65,6 +65,11 @@ describe('Link tests', () => {
     expect(wrapper.find('.puik-link__target__icon').exists()).toBe(true);
   });
 
+  it('should not let the browser translate the target icon', () => {
+    factory({ target: PuikLinkTargetVariants.Blank });
+    expect(wrapper.find('.puik-link__target__icon').attributes('translate')).toBe('no');
+  });
+
   it('should have default size class', () => {
     factory({ href: '/test' });
     expect(findLink().classes()).toContain('puik-link--md');

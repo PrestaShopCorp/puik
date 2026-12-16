@@ -159,6 +159,14 @@ describe('Input tests', () => {
     expect(findField().attributes('type')).toBe('password');
   });
 
+  it('should not let the browser translate the icons', () => {
+    factory({ type: 'number' });
+    expect(wrapper.find('.puik-input__controls__increment__icon').attributes('translate')).toBe('no');
+    expect(wrapper.find('.puik-input__controls__decrement__icon').attributes('translate')).toBe('no');
+    factory({ type: 'password' });
+    expect(findRevealPassword().attributes('translate')).toBe('no');
+  });
+
   it('should prepend content', () => {
     factory(
       {},
