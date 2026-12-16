@@ -52,15 +52,13 @@ describe('SortableList tests', () => {
     factory({ listId: 'test', list, itemKey: 'id' });
     const draggable = wrapper.find('.draggable');
     await draggable.trigger('keydown', { key: 'ArrowUp' });
-    expect(wrapper.emitted().keydown).toBeTruthy();
-    expect((wrapper.emitted().keydown[0][0] as KeyboardEvent).key).toBe(
-      'ArrowUp'
-    );
+    const keydownUp = wrapper.emitted('keydown') as KeyboardEvent[][];
+    expect(keydownUp).toBeTruthy();
+    expect(keydownUp[0][0].key).toBe('ArrowUp');
     await draggable.trigger('keydown', { key: 'ArrowDown' });
-    expect(wrapper.emitted().keydown).toBeTruthy();
-    expect((wrapper.emitted().keydown[1][0] as KeyboardEvent).key).toBe(
-      'ArrowDown'
-    );
+    const keydownDown = wrapper.emitted('keydown') as KeyboardEvent[][];
+    expect(keydownDown).toBeTruthy();
+    expect(keydownDown[1][0].key).toBe('ArrowDown');
   });
 
   it('should handle displayPositionNumbers prop correctly', () => {

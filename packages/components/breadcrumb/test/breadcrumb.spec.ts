@@ -56,8 +56,8 @@ describe('Breadcrumb tests', () => {
     const localItems = getBreadcrumbItems();
     expect(localItems[0].element.tagName).toBe('A');
     expect(localItems[0].element.getAttribute('href')).toBe(items[0].href);
-    expect(
-      localItems[0].element.getAttribute('data-test')?.includes(items[0].dataTest)
+    expect(localItems[0].element.getAttribute('data-test')).toContain(
+      items[0].dataTest as string
     );
   });
   it('should third item be ROUTER-LINK with to and data-test', () => {
@@ -65,7 +65,8 @@ describe('Breadcrumb tests', () => {
     const localItems = getBreadcrumbItems();
     expect(localItems[2].element.tagName).toBe('ROUTER-LINK');
     expect(localItems[2].element.getAttribute('to')).toBe(items[2].to);
-    expect(localItems[2].element.getAttribute('data-test')?.includes(items[2].dataTest)
+    expect(localItems[2].element.getAttribute('data-test')).toContain(
+      items[2].dataTest as string
     );
   });
   it('should display only three separator icon', () => {

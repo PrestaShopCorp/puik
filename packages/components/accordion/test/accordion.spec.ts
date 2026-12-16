@@ -1,4 +1,4 @@
-import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
+import { mount, ComponentMountingOptions, VueWrapper, DOMWrapper } from '@vue/test-utils';
 import { describe, it, expect } from 'vitest';
 import { PuikAccordion, PuikAccordionGroup } from '@prestashopcorp/puik-components';
 
@@ -19,7 +19,9 @@ export const getAccordionContainer = (component: VueWrapper<any>) =>
   component.find('.puik-accordion');
 export const getAccordionContent = (component: VueWrapper<any>) =>
   component.find('.puik-accordion__content');
-export const getAccordionHeader = (component: VueWrapper<any>) =>
+export const getAccordionHeader = (
+  component: VueWrapper<any> | DOMWrapper<Element>
+) =>
   component.find('.puik-accordion__header');
 export const getAccordionTitle = (component: VueWrapper<any>) =>
   component.find('.puik-accordion__header__content__title');

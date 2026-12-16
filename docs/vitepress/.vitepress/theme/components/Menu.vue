@@ -20,7 +20,10 @@
           </puik-button>
         </puik-menu-item>
         <puik-menu-item>
-          <puik-button variant="text" left-icon="home">
+          <puik-button
+            variant="text"
+            left-icon="home"
+          >
             Item with icon
           </puik-button>
         </puik-menu-item>
@@ -34,7 +37,11 @@
           Information text
         </p>
         <puik-menu-item>
-          <puik-button variant="destructive" left-icon="delete" @click="close">
+          <puik-button
+            variant="destructive"
+            left-icon="delete"
+            @click="close"
+          >
             Destructive item
           </puik-button>
         </puik-menu-item>
@@ -43,7 +50,7 @@
   </div>
 </template>
 
-<script lang="ts">
+<script setup lang="ts">
 import { ref } from 'vue';
 
 const align = ref('left');

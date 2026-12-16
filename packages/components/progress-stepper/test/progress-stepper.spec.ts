@@ -35,7 +35,7 @@ describe('ProgressStepper tests', () => {
     });
   };
   const getSteps = () => wrapper.findAllComponents(PuikProgressStepperStep);
-  const getStepButton = (step) => step.find('.puik-button');
+  const getStepButton = (step: VueWrapper<any>) => step.find('.puik-button');
   it('should be a vue instance', () => {
     factory();
     expect(wrapper).toBeTruthy();

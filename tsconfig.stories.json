@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["packages/**/stories/**/*.ts", "packages/**/stories/**/*.vue"],
+  "exclude": ["node_modules", "**/dist/**"]
+}

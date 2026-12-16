@@ -16,7 +16,7 @@ export function factoryMenu(
   });
 }
 
-export const getTitle = (wrapper) => wrapper.find('.puik-menu-item-title');
+export const getTitle = (wrapper: VueWrapper<any>) => wrapper.find('.puik-menu-item-title');
 
 describe('Menu title tests', () => {
   let wrapper: VueWrapper<any>;
