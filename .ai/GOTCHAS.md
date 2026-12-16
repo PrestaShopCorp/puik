@@ -19,7 +19,10 @@ The traps that cost the most time in this repository.
 - **`document.querySelector` returns `null` inside a custom element.** Use a
   template ref or `getRootNode()`.
 - **A media query on a CSS variable does not work**:
-  `@media (max-width: var(--screen-xs))` is ignored by browsers.
+  `@media (max-width: var(--screen-xs))` is ignored by browsers. Use
+  `--theme()` or a literal value (see [THEME.md](THEME.md)).
+- **`var(--some-token)` in the theme can point at nothing**: Tailwind only emits
+  the variables it uses. Inline the value with `--theme(--token inline)`.
 - **`packages/tailwind-preset` no longer exists** (dropped in v2.6.0, the theme
   moved to Tailwind v4); some external docs still mention it.
 - **`playground/src/App.vue` is git-ignored**: it is your scratch file, never

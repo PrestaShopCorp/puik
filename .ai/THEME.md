@@ -68,7 +68,14 @@ rebuilt; `dev:playground` and `dev:storybook` rebuild it for you.
 
 ## Breakpoints
 
-Use the Tailwind responsive variants (`md:`, `lg:`). A hand-written media query
-against a custom property, `@media (max-width: var(--screen-xs))`, does not
-work: browsers ignore it silently. `theme.css` still ships one such rule (the
-small-screen `body` font size), so it currently has no effect.
+Use the Tailwind responsive variants (`md:`, `lg:`). In hand-written CSS:
+
+- a media query against a custom property, `@media (max-width: var(--screen-xs))`,
+  does not work: browsers ignore it silently;
+- Tailwind only emits the variables it uses, so `var(--text-sm)` in plain CSS
+  can point at nothing. Resolve a token at build time with `--theme()`:
+  `font-size: --theme(--text-sm inline);`, `@media (width >= --theme(--breakpoint-md))`;
+- `--theme()` only resolves Tailwind namespaces (`--breakpoint-*`, `--text-*`,
+  `--color-*`...), not a custom token such as `--screen-xs`: the build fails
+  with "Could not resolve value for theme function". Use the literal value
+  with a comment pointing at the token.
