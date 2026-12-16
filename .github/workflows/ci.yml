@@ -51,10 +51,10 @@ jobs:
       - name: Typecheck sources and tests 🔍
         run: pnpm typecheck
 
-      # Les stories ne compilent pas encore : elles utilisent `as Meta` au lieu
-      # de `as Meta<typeof MonComposant>`, ce que Storybook 10 refuse.
-      # Visible sans bloquer tant que les 34 fichiers n'ont pas été repris.
-      - name: Typecheck stories (non bloquant) 🔍
+      # The stories do not type-check yet: they use `as Meta` instead of
+      # `as Meta<typeof MyComponent>`, which Storybook 10 rejects.
+      # Reported without blocking until the 34 files have been fixed.
+      - name: Typecheck stories (non-blocking) 🔍
         continue-on-error: true
         run: pnpm typecheck:stories
 
