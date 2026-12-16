@@ -17,8 +17,8 @@
     "build": "tsc --noEmit --project ./tsconfig.build.json && vite build"
   },
   "peerDependencies": {
-    "@prestashopcorp/puik-components": "workspace:*",
-    "@prestashopcorp/puik-theme": "workspace:*",
+    "@prestashopcorp/puik-components": "workspace:^",
+    "@prestashopcorp/puik-theme": "workspace:^",
     "unplugin-vue-components": "^28.7.0",
     "vue": "^3.3.7"
   },
