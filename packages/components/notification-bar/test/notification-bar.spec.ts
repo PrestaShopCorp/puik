@@ -1,5 +1,7 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { createSSRApp, h } from 'vue';
+import { renderToString } from 'vue/server-renderer';
 import { PuikNotificationBar, NotificationBarProps } from '@prestashopcorp/puik-components';
 
 let wrapper: VueWrapper<any>;
@@ -69,5 +71,41 @@ describe('NotificationBar tests', () => {
     expect(wrapper.find('.notification-bar__container').classes()).toContain(
       'notification-bar__container--closable'
     );
+  });
+
+  describe('message rotation', () => {
+    const twoMessages = [{ text: 'First message' }, { text: 'Second message' }];
+
+    afterEach(() => {
+      vi.useRealTimers();
+      wrapper?.unmount();
+    });
+
+    it('should not start the rotation during server-side rendering', async () => {
+      vi.useFakeTimers();
+      const app = createSSRApp({
+        render: () => h(PuikNotificationBar, { messages: twoMessages })
+      });
+
+      const html = await renderToString(app);
+
+      expect(html).toContain('First message');
+      expect(vi.getTimerCount()).toBe(0);
+      expect(() => vi.advanceTimersByTime(6000)).not.toThrow();
+    });
+
+    it('should switch to the next message in the browser', async () => {
+      vi.useFakeTimers();
+      factory({ messages: twoMessages }, { attachTo: document.body });
+      await wrapper.vm.$nextTick();
+
+      const items = () => wrapper.findAll('.notification-bar__item');
+      expect(items()[1].classes()).toContain('notification-bar__item--invisible');
+
+      vi.advanceTimersByTime(5000);
+
+      expect(items()[0].classes()).toContain('notification-bar__item--leave');
+      expect(items()[1].classes()).not.toContain('notification-bar__item--invisible');
+    });
   });
 });

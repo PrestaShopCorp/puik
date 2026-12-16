@@ -132,7 +132,9 @@ const switchElements = () => {
   const elements = [...domMessages.value];
   const elementsNumber = elements.length;
 
-  if (elementsNumber === 1) return;
+  // No rotation before the messages are rendered: during server-side
+  // rendering, or in the first run of the watcher, before the mount.
+  if (elementsNumber <= 1) return;
 
   let currentElementDisplayed = 0;
 
