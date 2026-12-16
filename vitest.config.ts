@@ -13,7 +13,7 @@ export default defineConfig({
       all: false,
       clean: true,
       thresholds: {
-        'packages/component/**/src/*.{ts,vue}': {
+        'packages/components/**/src/*.{ts,vue}': {
           branches: 60,
           functions: 60,
           lines: 60,

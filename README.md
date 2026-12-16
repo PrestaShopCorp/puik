@@ -122,8 +122,8 @@ import { PuikButton } from '@prestashopcorp/puik-components';
 
 Please make sure to read the [Contributing Guide](CONTRIBUTING.md) before making a pull request.
 
-[CLAUDE.md](CLAUDE.md) covers the same ground as exact commands, file paths and
-conventions. It is picked up automatically by AI coding assistants, and it is
-the fastest way for a human to get oriented too.
+The [.ai/](.ai/) folder covers the same ground as exact commands, file paths and
+conventions. AI coding assistants pick it up through [CLAUDE.md](CLAUDE.md) and
+[AGENTS.md](AGENTS.md), and it is the fastest way for a human to get oriented too.
 
 <p align="right">(<a href="#top">back to top</a>)</p>

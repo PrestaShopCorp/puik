@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm build*)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm lint:fix)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm typecheck:stories)",
+      "Bash(pnpm test:ci)",
+      "Bash(pnpm coverage)",
+      "Bash(pnpm exec vitest run *)",
+      "Bash(pnpm exec changeset status *)"
+    ],
+    "deny": [
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(pnpm -r publish *)",
+      "Bash(pnpm changeset publish *)",
+      "Bash(pnpm exec changeset publish *)",
+      "Bash(npx changeset publish *)",
+      "Bash(gh release create *)"
+    ]
+  }
+}
