@@ -28,8 +28,8 @@
     "autoprefixer": "^10.4.27",
     "cssnano": "^6.1.2",
     "embla-carousel-autoplay": "^8.6.0",
-    "vue": "^3.5.32",
-    "vue-router": "^4.6.4",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5",
     "vue-tsc": "^2.2.12"
   },
   "files": [
