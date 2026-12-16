@@ -44,6 +44,7 @@ export default defineConfig({
           { text: 'Button', link: '/vue-components/button' },
           { text: 'Button Group', link: '/vue-components/button-group' },
           { text: 'Card', link: '/vue-components/card' },
+          { text: 'Carousel', link: '/vue-components/carousel' },
           { text: 'Checkbox', link: '/vue-components/checkbox' },
           { text: 'Chip', link: '/vue-components/chip' },
           { text: 'ConfigProvider', link: '/vue-components/config-provider' },
