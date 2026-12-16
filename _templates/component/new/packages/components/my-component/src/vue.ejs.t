@@ -2,7 +2,10 @@
 to: packages/components/<%= h.changeCase.param(name) %>/src/<%= h.changeCase.param(name) %>.vue
 ---
 <template>
-  <div></div>
+  <div
+    class="puik-<%= h.changeCase.param(name) %>"
+    :data-test="dataTest"
+  ></div>
 </template>
 
 <script setup lang="ts">
