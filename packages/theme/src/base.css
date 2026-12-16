@@ -28,9 +28,14 @@
  * `@apply` rather than a hand-written `var(--color-primary)`: the theme tokens
  * are resolved at build time and no custom property is emitted, so the bare
  * `var()` would be invalid at computed value time and fall back to black.
+ *
+ * `:host` for the web components: this file is inlined in their shadow root,
+ * where `body` matches nothing, so the color is set on the custom element and
+ * inherited by its content.
  */
 @layer base {
-  body {
+  body,
+  :host {
     @apply text-primary;
   }
 }
