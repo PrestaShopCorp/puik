@@ -87,8 +87,14 @@
 }
 
 /* Breakpoints */
-@media (max-width: var(--screen-xs)) {
+/*
+ * A media query cannot read a custom property, and Tailwind does not resolve
+ * --screen-xs at build time (it is not a --breakpoint-* token): keep 320px in
+ * sync with --screen-xs above. --text-sm is not emitted in the compiled CSS,
+ * so its value is inlined with --theme().
+ */
+@media (width <= 320px) {
   body {
-    font-size: var(--text-sm);
+    font-size: --theme(--text-sm inline);
   }
 }
