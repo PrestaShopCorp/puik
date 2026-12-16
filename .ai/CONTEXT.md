@@ -36,8 +36,8 @@ Task-shaped procedures live in [skills/](skills/): `new-component`,
 
 ## Setup
 
-- Node: see [.nvmrc](../.nvmrc) (`v22`); the minimum is `>= 20.18.3` and CI runs Node 20.
-- Package manager: **pnpm 10.33.0**, pinned in `packageManager`. A global
+- Node: see [.nvmrc](../.nvmrc) (`v22`); the minimum is `>= 20.18.3` and CI runs Node 22.
+- Package manager: **pnpm 10.34.10**, pinned in `packageManager`. A global
   pnpm 9 shadows it: use `corepack pnpm <cmd>` if `pnpm -v` does not print 10.x.
   npm and yarn are refused by the `preinstall` hook.
 - `pnpm install`
