@@ -1,8 +1,8 @@
 ---
-to: packages/theme/src/index.scss
+to: packages/theme/src/index.css
 inject: true
-skip_if: <%= h.changeCase.param(name) %>
+skip_if: puik-<%= h.changeCase.param(name) %>\.css
 append: true
 eof_last: false
 ---
-@use 'puik-<%= h.changeCase.param(name) %>';
+@import './puik-<%= h.changeCase.param(name) %>.css';

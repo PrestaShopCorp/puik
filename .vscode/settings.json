@@ -23,7 +23,7 @@
     "vue"
   ],
   "css.customData": [".vscode/tailwind.json"],
-  "vite.devCommand": "pnpm run dev -- --",
+  "vite.devCommand": "pnpm run dev:playground -- --",
   "i18n-ally.localesPaths": "packages/locale/lang",
   "i18n-ally.enabledParsers": ["ts"],
   "i18n-ally.enabledFrameworks": ["vue", "vue-sfc"],

@@ -1,5 +1,10 @@
 # How to contribute
 
+> ℹ️ [CLAUDE.md](CLAUDE.md) is the companion to this guide: the same conventions,
+> written as exact commands and file paths. It is read automatically by AI
+> coding assistants, and it is the quickest way for a human to get the full
+> picture too.
+
 ## Pull Request General Guidelines
 
 If you want to contribute to this project, make your PR from a feature branch to the main branch following the GitFlow naming conventions of the repository (ex: `feat/short-desc-of-branch` for new components or feature, `fix/short-desc-of-branch`, etc.)
@@ -24,7 +29,6 @@ This mono repository contains multiple packages under the folder `packages`
 - `locale` contains all the translations files for the default wording in the components, this package is bundled with the other packages when it's used and isn't released as a standalone
 - `puik` contains all the other packages and is released under the name `@prestashopcorp/puik`
 - `resolver` contains the code of the vue component resolver for [unplugin-vue-components](https://github.com/unplugin/unplugin-vue-components) and is released under the name `@prestashopcorp/puik-resolver`
-- `tailwind-preset` contains the [Tailwind Css](https://tailwindcss.com/) preset and is released under the name `@prestashopcorp/puik-tailwind-preset`
 - `theme` contains all the CSS classes used in our components and is released under the name `@prestashopcorp/puik-theme`
 - `utils` contains all the utility functions used across our packages, this package is bundled with the other packages when it's used and isn't released as a standalone
 - `web-components` contains all the web components and is released under the name `@prestashopcorp/puik-web-components` ([see available web-components](https://github.com/PrestaShopCorp/puik/blob/main/RELEASE-NOTES-V2.md#available-components))
@@ -39,8 +43,8 @@ The `docs` folder contains the configuration and the global documentation of the
 
 ### Prerequisites
 
-- NodeJS >= 18
-- [PNPM 8 or higher](https://pnpm.io/)
+- NodeJS: the version in [.nvmrc](.nvmrc) (`v22`). The minimum supported is `20.18.3`, and the CI runs Node 20.
+- [PNPM](https://pnpm.io/) **10.33.0**, pinned in the `packageManager` field. If `pnpm -v` does not print a 10.x version, a globally installed pnpm is shadowing it — use `corepack pnpm <command>`.
 
 ### Local development
 
@@ -50,13 +54,19 @@ The `docs` folder contains the configuration and the global documentation of the
 $ pnpm i
 ```
 
-2. With this command you can start the playground dev server
+2. Build the packages once — the playground, the docs and the tests all consume `dist/`, not the sources
 
 ```sh
-$ pnpm dev
+$ pnpm build
 ```
 
-3. Import the component file to `playground/src/App.vue`
+3. Start the playground dev server (it rebuilds the theme and watches it)
+
+```sh
+$ pnpm dev:playground
+```
+
+4. Import the component file to `playground/src/App.vue` (this file is git-ignored, it is your scratch pad)
 
 ```vue
 <script setup lang="ts">
@@ -79,55 +89,97 @@ You can generate a new component by using this command
 $ pnpm component
 ```
 
-This command generates multiples files and injects code in these files
+This command generates multiple files and injects code into the files a
+component has to be registered in:
 
 ``` plaintext
 puik/
+├── .changeset/
+│   └── add-my-component.md              # created — edit it, drop untouched packages
+├── docs/
+│   └── vitepress/
+│       ├── .vitepress/
+│       │   ├── config.mts               # injected — move the sidebar entry back into alphabetical order
+│       │   └── theme/components/
+│       │       └── MyComponent.vue      # created — the live demo
+│       └── src/vue-components/
+│           └── my-component.md          # created — the doc page
 └── packages/
     ├── components/
     │   ├── my-component/
     │   │   ├── src/
-    │   │   │   ├── my-component.ts
+    │   │   │   ├── my-component.ts      # props interface and enums
     │   │   │   └── my-component.vue
     │   │   ├── stories/
     │   │   │   └── my-component.stories.ts
-    │   │   ├── style/
-    │   │   │   ├── css.ts
-    │   │   │   └── index.ts
     │   │   ├── test/
     │   │   │   └── my-component.spec.ts
     │   │   └── index.ts
-    │   └── index.ts
+    │   └── index.ts                     # injected
     ├── puik/
-    │   ├── component.ts
-    │   └── global.d.ts
+    │   ├── component.ts                 # injected
+    │   └── global.d.ts                  # injected
     ├── theme/
     │   └── src/
-    │       ├── my-component.scss
-    │       └── index.scss
+    │       ├── puik-my-component.css
+    │       └── index.css                # injected
     └── web-components/
         ├── components/
-        │   └── component.ts
-        └── index.ts
+        │   └── my-component.ts
+        └── index.ts                     # injected
 ```
+
+Everything it creates is a skeleton: the props interface is empty, the CSS has
+a single placeholder rule and the doc page is full of `TODO`s. Fill them in.
 
 ### Style
 
-Classes created in scss files must be prefixed with `puik-` followed by the name of the component. Class naming must follow BEM convention.
+All the CSS lives in `packages/theme/src` — never in a `<style>` block inside a
+`.vue` file. One file per component, `puik-my-component.css`, imported from
+`packages/theme/src/index.css`. **A stylesheet missing from `index.css` is
+silently dropped from the bundle.**
 
-Example : `.puik-my-component`
+Classes must be prefixed with `puik-` followed by the name of the component,
+and follow the BEM convention.
+
+Example : `.puik-my-component`, `.puik-my-component__label`, `.puik-my-component--disabled`
+
+The theme is Tailwind v4 compiled by PostCSS, so each file starts by
+re-declaring the references it uses, then builds its rules with `@apply`:
+
+```css
+@reference './theme.css';
+@reference './typography.css';
+
+.puik-my-component {
+  @apply inline-block py-1 px-3 puik-body-default-medium;
+}
+```
+
+Design tokens (colors, fonts, spacing) are declared in
+`packages/theme/src/theme.css`. That is the only file where a hex value
+belongs.
 
 ### Unit tests
 
 This project uses [Vitest](https://vitest.dev/) & [Vue Test Utils](https://vue-test-utils.vuejs.org/) for unit testing.
 Every new component or feature should have unit tests (if possible).
-Before creating a PR or marking it ready-to-review be sure that all tests pass by running the following command
 
-Example:
+⚠️ `pnpm test` starts Vitest in **watch mode** and never exits. To run the
+suite once:
 
 ```sh
-$ pnpm test
+$ pnpm exec vitest run
+
+# or a single component
+$ pnpm exec vitest run packages/components/my-component
 ```
+
+Tests import from the package name (`@prestashopcorp/puik-components`), which
+resolves to `dist/`. Run `pnpm build` after changing a component, otherwise you
+are testing the previous build.
+
+Before creating a PR or marking it ready-to-review, be sure that all tests pass.
 
 This project uses [v8](https://v8.dev/blog/javascript-code-coverage) as test coverage provider. Run the following command to check the current coverage. Min coverage rate is at 60%
 
@@ -144,24 +196,55 @@ or feature in any other manner, you'll likely want to document the changes.
 Please include any changes to the docs in the same PR. You don't have to write documentation on the first commit
 but as soon as the PR is mature enough do it.
 
-All components and documentation are available on our storybook
-Example:
+There are two documentation surfaces, and a component change usually has to
+land in both:
+
+- **Storybook**, for contributors — every variant and every state. Stories live
+  next to the component, in `packages/components/<name>/stories/`.
+- **VitePress** (the public [uikit.prestashop.com](https://uikit.prestashop.com)),
+  for consumers — one page under `docs/vitepress/src/vue-components/`, plus a
+  live demo component and a sidebar entry.
 
 ```sh
-// run storybook
-$ pnpm docs:dev
+# Storybook, on http://localhost:6006
+$ pnpm dev:storybook
 
-// storybook running
-╭───────────────────────────────────────────────────╮
-│                                                   │
-│   Storybook 6.4.9 for Vue3 started                │
-│   15 s for preview                                │
-│                                                   │
-│    Local:            http://localhost:6006/       │
-│    On your network:  http://192.168.1.11:6006/    │
-│                                                   │
-╰───────────────────────────────────────────────────╯
+# User documentation
+$ pnpm dev:vitepress
 ```
+
+Storybook runs the accessibility addon and every story is captured by
+Chromatic on each pull request, so a new story is also a new visual baseline
+to review.
+
+### Changesets
+
+Every change to a published package needs a changeset — **without one the
+package is not republished**, no matter how good the code is.
+
+```sh
+$ pnpm changeset
+```
+
+Pick the packages you touched, pick the bump (`patch` for a fix, `minor` for a
+new component or a new prop, `major` for a breaking change), write a
+changelog-sized summary. Commit the generated file in `.changeset/` with your
+change.
+
+Published packages: `puik-components`, `puik-theme`, `puik-web-components`,
+`puik-resolver`, `puik`. `puik-locale` and `puik-utils` are private and bundled
+into the others. See [RELEASE.md](RELEASE.md) for what happens next.
+
+### Before you mark a PR ready
+
+```sh
+$ pnpm build        # also type-checks the package sources
+$ pnpm lint
+$ pnpm coverage     # minimum 60%
+```
+
+Then check that your change carries its documentation: a Storybook story, a
+VitePress page, and a changeset.
 
 ### Migrating Documentation from UIKit to PUIK
 

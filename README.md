@@ -28,8 +28,7 @@ This monorepo contains the following libraries:
 - [@prestashopcorp/puik-components](packages/components/README.md) a Vue 3 components library
 - [@prestashopcorp/puik-web-components](packages/web-components/README.md) a Web components library
 - [@prestashopcorp/puik-resolver](packages/resolver/README.md) a component resolver for our Vue 3 components library
-- [@prestashopcorp/puik-theme](packages/theme/README.md) a CSS library containing all the classes used in our components
-- [@prestashopcorp/puik-tailwind-preset](packages/tailwind-preset/README.md) a Tailwind Css preset that contains all the design tokens used to create the components
+- [@prestashopcorp/puik-theme](packages/theme/README.md) a CSS library containing all the classes used in our components, including the design tokens
 
 ## Installation
 
@@ -121,6 +120,10 @@ import { PuikButton } from '@prestashopcorp/puik-components';
 
 ## Contributing
 
-Please make sure to read the [Contributing Guide](CONTRIBUTING.md) before making a pull request
+Please make sure to read the [Contributing Guide](CONTRIBUTING.md) before making a pull request.
+
+[CLAUDE.md](CLAUDE.md) covers the same ground as exact commands, file paths and
+conventions. It is picked up automatically by AI coding assistants, and it is
+the fastest way for a human to get oriented too.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
