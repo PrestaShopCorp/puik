@@ -1,11 +1,17 @@
 # Agent instructions
 
-The conventions, commands and constraints for this repository are in
-[CLAUDE.md](CLAUDE.md). They are tool-agnostic — read that file first,
-whichever assistant you are.
+The conventions, commands and constraints for this repository are in the
+tool-agnostic [.ai/](.ai/) folder. Read [.ai/CONTEXT.md](.ai/CONTEXT.md) and
+[.ai/GOTCHAS.md](.ai/GOTCHAS.md) first, whichever assistant you are.
 
-Package-level notes live next to the code they describe:
+Then read the file for the area you touch:
 
-- [packages/components/CLAUDE.md](packages/components/CLAUDE.md)
-- [packages/theme/CLAUDE.md](packages/theme/CLAUDE.md)
-- [docs/CLAUDE.md](docs/CLAUDE.md)
+- `packages/components/**`, `packages/puik/**`: [.ai/COMPONENTS.md](.ai/COMPONENTS.md)
+- `packages/theme/**`: [.ai/THEME.md](.ai/THEME.md)
+- `packages/web-components/**`: [.ai/WEB-COMPONENTS.md](.ai/WEB-COMPONENTS.md)
+- `docs/**`, `*.stories.ts`: [.ai/DOCS.md](.ai/DOCS.md)
+- a change that starts from a design: [.ai/FIGMA.md](.ai/FIGMA.md)
+- a review: [.ai/REVIEW.md](.ai/REVIEW.md)
+
+Task procedures are in [.ai/skills/](.ai/skills/) (`new-component`,
+`figma-check`, `release-prep`), in the standard `SKILL.md` format.

@@ -1,9 +1,8 @@
 # How to contribute
 
-> ℹ️ [CLAUDE.md](CLAUDE.md) is the companion to this guide: the same conventions,
-> written as exact commands and file paths. It is read automatically by AI
-> coding assistants, and it is the quickest way for a human to get the full
-> picture too.
+> ℹ️ The [.ai/](.ai/) folder is the companion to this guide: the same conventions,
+> written as exact commands and file paths, for humans and AI assistants alike
+> (see [Working with an AI assistant](#working-with-an-ai-assistant)).
 
 ## Pull Request General Guidelines
 
@@ -239,12 +238,36 @@ into the others. See [RELEASE.md](RELEASE.md) for what happens next.
 
 ```sh
 $ pnpm build        # also type-checks the package sources
-$ pnpm lint
+$ pnpm lint         # no new error; warnings are known debt
+$ pnpm typecheck    # sources and specs
 $ pnpm coverage     # minimum 60%
 ```
 
 Then check that your change carries its documentation: a Storybook story, a
 VitePress page, and a changeset.
+
+### Working with an AI assistant
+
+The conventions are written once, in [.ai/](.ai/), without depending on a tool:
+
+- [.ai/CONTEXT.md](.ai/CONTEXT.md): packages, commands, branches, commits,
+  changesets; [.ai/GOTCHAS.md](.ai/GOTCHAS.md): the traps;
+- one file per area ([components](.ai/COMPONENTS.md), [theme](.ai/THEME.md),
+  [web components](.ai/WEB-COMPONENTS.md), [docs](.ai/DOCS.md)), plus
+  [Figma](.ai/FIGMA.md) and [review](.ai/REVIEW.md);
+- task procedures in [.ai/skills/](.ai/skills/), in the standard `SKILL.md`
+  format: `new-component`, `figma-check` (read-only), `release-prep` (never
+  publishes).
+
+[CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) only point there. For Claude
+Code, `.claude/` is versioned and wires the same files in: `rules/` loads each
+area file when a matching file is touched, `skills/` exposes the skills as
+`/new-component`, `/figma-check` and `/release-prep`, `agents/` holds a
+`design-system-review` agent, and `settings.json` allows the build and test
+commands and denies any publish. Personal settings go in
+`.claude/settings.local.json`, which is git-ignored.
+
+Edit the files in `.ai/`, never the links in `.claude/`.
 
 ### Migrating Documentation from UIKit to PUIK
 
