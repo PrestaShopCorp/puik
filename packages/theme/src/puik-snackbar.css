@@ -66,6 +66,14 @@
   @apply shrink-0 flex items-center justify-center h-8 w-8 min-h-0 p-2 no-underline;
 }
 
+/* The close icon sits in the button's default slot, so it lands inside the
+   label that carries the text variant's underline: drop it here. Same
+   specificity as `.puik-button--text .puik-button__label`, wins on source order
+   (puik-snackbar.css is imported after puik-button.css). */
+.puik-snackbar-close .puik-button__label {
+  @apply no-underline;
+}
+
 .puik-snackbar-root--swipe-slide-right[data-swipe='move'] {
   transform: translateX(var(--radix-toast-swipe-move-x));
 }
