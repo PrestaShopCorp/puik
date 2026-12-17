@@ -364,6 +364,20 @@
 }
 
 /*
+ * Default slot content used to sit directly in the button's flex container, so
+ * the button's own gap separated an icon from the text next to it. That content
+ * is now a single flex item, so the label reproduces the button's flex layout
+ * to keep the spacing it had.
+ */
+.puik-button__label {
+  @apply inline-flex items-center gap-2;
+}
+
+.puik-button--lg .puik-button__label {
+  @apply gap-3;
+}
+
+/*
  * The label element is always rendered when a default slot is provided, even
  * when that slot renders nothing (an icon only button). Hiding it keeps the
  * flex gap from adding a phantom space next to the icon.
