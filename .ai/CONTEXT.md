@@ -62,8 +62,10 @@ Task-shaped procedures live in [skills/](skills/): `new-component`,
 CI ([.github/workflows/ci.yml](../.github/workflows/ci.yml)) runs on every pull
 request: `pnpm i --frozen-lockfile`, `pnpm build`, `pnpm lint`,
 `pnpm typecheck`, `pnpm typecheck:stories` (non-blocking), `changeset status`,
-`pnpm coverage`. Chromatic publishes Storybook and diffs every story
-(the "UI Review" and "UI Tests" checks, both required on `main`).
+`pnpm coverage`. Chromatic publishes Storybook and diffs the stories
+(the "UI Review" and "UI Tests" checks, both required on `main`). TurboSnap
+only retests the stories whose imports changed, plus every story when a file
+of its `externals` (`packages/theme/src/**`) changed.
 
 ## Branches, commits, changesets
 

@@ -49,3 +49,6 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           workingDir: './docs/storybook'
           buildScriptName: build
+          # Storybook reads the theme through node_modules/@prestashopcorp/puik-theme,
+          # so TurboSnap cannot trace a theme source change to the stories using it.
+          externals: 'packages/theme/src/**'
