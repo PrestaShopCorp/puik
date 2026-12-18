@@ -83,6 +83,50 @@ describe('Modal tests', () => {
       });
       expect(findHeaderIcon()?.textContent?.trim()).toBe('delete');
     });
+
+    describe('title-icon slot', () => {
+      const slotIcon = () => '<span class="custom-icon">verified</span>';
+
+      it('should render the slot in the round icon wrapper, instead of titleIcon', async () => {
+        await factory(
+          { titleIcon: 'home', variant: PuikModalVariants.Feedback },
+          { slots: { 'title-icon': slotIcon() } }
+        );
+        const icon = findHeaderIcon();
+        expect(icon?.classList).toContain(
+          'puik-modal__dialogPanelContainer__dialogPanel__header__icon--custom'
+        );
+        expect(icon?.querySelector('.custom-icon')?.textContent).toBe('verified');
+        expect(icon?.textContent).not.toContain('home');
+        expect(
+          document.body.querySelectorAll(
+            '.puik-modal__dialogPanelContainer__dialogPanel__header__icon'
+          )
+        ).toHaveLength(1);
+      });
+
+      it('should replace the default icon of the destructive variant', async () => {
+        await factory(
+          { variant: PuikModalVariants.Destructive },
+          { slots: { 'title-icon': slotIcon() } }
+        );
+        expect(findHeaderIcon()?.textContent?.trim()).toBe('verified');
+      });
+
+      it('should pass the icon size to the slot', async () => {
+        await factory(
+          {},
+          {
+            slots: {
+              'title-icon': `<template #title-icon="{ fontSize }"><span class="custom-icon" :data-size="fontSize">verified</span></template>`
+            }
+          }
+        );
+        expect(
+          findHeaderIcon()?.querySelector('.custom-icon')?.getAttribute('data-size')
+        ).toBe('24');
+      });
+    });
   });
 
   describe('title', () => {
