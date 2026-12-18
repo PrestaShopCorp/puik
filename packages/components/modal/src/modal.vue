@@ -119,7 +119,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick, onUpdated } from 'vue';
 import { Dialog, DialogPanel } from '@headlessui/vue';
-import { useWindowSize } from '@vueuse/core';
+import { useEventListener, useWindowSize } from '@vueuse/core';
 import { PuikButton } from '@prestashopcorp/puik-components/button';
 import { PuikIcon } from '@prestashopcorp/puik-components/icon';
 import { PuikTooltip } from '@prestashopcorp/puik-components/tooltip';
@@ -184,9 +184,22 @@ const secondButtonVariant = computed(() => {
     : 'secondary';
 });
 
+// Headless UI emits `close` on Escape and on a click outside; the dialog variant
+// keeps only Escape. Headless UI still decides when Escape closes (top-most
+// dialog, key not already handled): the keydown is only watched to tell the two apart.
+let isEscapeKeydown = false;
+const resetEscapeKeydown = () => {
+  isEscapeKeydown = false;
+};
+useEventListener('keydown', (event: KeyboardEvent) => {
+  isEscapeKeydown = event.key === 'Escape';
+  setTimeout(resetEscapeKeydown);
+}, { capture: true });
+useEventListener('pointerdown', resetEscapeKeydown, { capture: true });
+
 const sendCloseModalEvent = () => {
-  if (PuikModalVariants.Dialog !== props.variant) {
-    return emit('close');
+  if (PuikModalVariants.Dialog !== props.variant || isEscapeKeydown) {
+    emit('close');
   }
 };
 
