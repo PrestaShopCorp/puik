@@ -1,6 +1,6 @@
 ---
 name: release-prep
-description: Report what a PUIK release would publish (pending changesets, merged changes without a changeset, resulting versions) and, only on an explicit "bump", run the version bump on a branch; never creates the GitHub release and never publishes. Use when preparing or checking a release, e.g. "prépare la release", "release-prep", "what would we publish", "bump the versions".
+description: Report what a PUIK release would publish (pending changesets, merged changes without a changeset, resulting versions) and, only on an explicit "bump", run the version bump on a branch, test the packed packages in a consumer app and draft the release notes and the announcement; never creates the GitHub release and never publishes. Use when preparing or checking a release, e.g. "prépare la release", "release-prep", "what would we publish", "bump the versions".
 ---
 
 # Release prep
@@ -37,7 +37,11 @@ Stop after the report.
 ## Mode `bump`
 
 Only with an explicit `bump`, on a branch cut from an up-to-date `main` (the
-repository uses the "versioning template" issue and its branch):
+repository uses the "versioning template" issue and its branch).
+
+First, reword any changeset summary written as a commit message
+(`fix: [Select] ...`, `feat(button): ...`) into a changelog entry for a
+consumer: the summaries become the `CHANGELOG.md` entries as they are. Then:
 
 ```sh
 pnpm changeset version   # consumes the changesets, writes the changelogs
@@ -51,8 +55,22 @@ Then:
   message;
 - run `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test:ci`.
 
-Commit (`chore: bump versions to X.Y.Z for release`) and stop. **Never create the
-GitHub release, never tag, never publish**: creating the release on GitHub by
-hand is what triggers the publish workflow. Give the user the tag name
-(`vX.Y.Z`, following the `@prestashopcorp/puik` version) and point them at
-[RELEASE.md](../../../RELEASE.md).
+Commit (`chore: bump versions to X.Y.Z for release`), then:
+
+- **test the packed packages** in a consumer app outside this repository, as
+  [RELEASE.md](../../../RELEASE.md) step 2 describes (`pnpm pack:all`, every
+  `@prestashopcorp/puik-*` package and override pointed at its tarball, an npm
+  install for the peer dependency ranges), and put the app back afterwards;
+- **draft the release notes** when a package takes a major version: its
+  breaking changes and their migration, to go above the generated notes.
+
+Then stop. **Never create the GitHub release, never tag, never publish**:
+creating the release on GitHub by hand is what triggers the publish workflow.
+Give the user the tag name (`vX.Y.Z`, following the `@prestashopcorp/puik`
+version) and point them at [RELEASE.md](../../../RELEASE.md).
+
+## After the publish
+
+Once `npm view @prestashopcorp/puik version` shows the new version, draft the
+announcement for the internal tech channel (RELEASE.md step 4) and hand it to
+the user. Never post it yourself.
