@@ -49,9 +49,9 @@ describe('Card tests', () => {
     expect(wrapper.attributes('role')).toBe('region');
   });
 
-  it('should have the tabindex attribute set to 0', () => {
+  it('should not be a tab stop', () => {
     factory();
-    expect(wrapper.attributes('tabindex')).toBe('0');
+    expect(wrapper.attributes('tabindex')).toBeUndefined();
   });
 
   it('should set the aria-label attribute', () => {

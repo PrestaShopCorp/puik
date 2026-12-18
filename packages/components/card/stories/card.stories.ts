@@ -73,7 +73,7 @@ export const Default = {
   <!--
   $variants: ${cardVariantsSummary}
   -->
-  <puik-card variant="$variants" aria-label="Card description" tabindex="0">
+  <puik-card variant="$variants" aria-label="Card description">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
@@ -82,7 +82,7 @@ export const Default = {
   <!--
   $variants: ${cardVariantsSummary}
   -->
-  <div class="puik-card puik-card--{$variants}" aria-label="Card description" role="region" tabindex="0">
+  <div class="puik-card puik-card--{$variants}" aria-label="Card description" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -106,13 +106,13 @@ export const Highlight = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card variant="highlight" aria-label="Highlighted card" tabindex="0">
+  <puik-card variant="highlight" aria-label="Highlighted card">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card puik-card--highlight" aria-label="Highlighted card" role="region" tabindex="0">
+  <div class="puik-card puik-card--highlight" aria-label="Highlighted card" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -136,13 +136,13 @@ export const Blue = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card variant="blue" aria-label="Blue card" tabindex="0">
+  <puik-card variant="blue" aria-label="Blue card">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card puik-card--blue" aria-label="Blue card" role="region" tabindex="0">
+  <div class="puik-card puik-card--blue" aria-label="Blue card" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -166,13 +166,13 @@ export const Purple = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card variant="purple" aria-label="Purple card" tabindex="0">
+  <puik-card variant="purple" aria-label="Purple card">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card puik-card--purple" aria-label="Purple card" role="region" tabindex="0">
+  <div class="puik-card puik-card--purple" aria-label="Purple card" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -196,13 +196,13 @@ export const Amber = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card variant="amber" aria-label="Amber card" tabindex="0">
+  <puik-card variant="amber" aria-label="Amber card">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card puik-card--amber" aria-label="Amber card" role="region" tabindex="0">
+  <div class="puik-card puik-card--amber" aria-label="Amber card" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -226,13 +226,13 @@ export const Green = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card variant="green" aria-label="Green card" tabindex="0">
+  <puik-card variant="green" aria-label="Green card">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card puik-card--green" aria-label="Green card" role="region" tabindex="0">
+  <div class="puik-card puik-card--green" aria-label="Green card" role="region">
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
   </div>
@@ -253,7 +253,7 @@ export const WithPictureTitleTextAndAction: StoryObj = {
       return { args, PrestaShopSloganBg };
     },
     template: `
-    <puik-card aria-label="Card with picture, title, text, and action" tabindex="0">
+    <puik-card aria-label="Card with picture, title, text, and action">
       <img class="rounded-lg" :src="PrestaShopSloganBg" alt="PrestaShop slogan"/>
       <h3 class="puik-h3">Card title</h3>
       <p>{{ args.default }}</p>
@@ -269,7 +269,7 @@ export const WithPictureTitleTextAndAction: StoryObj = {
       source: {
         code: `
   <!--VueJS Snippet-->
-  <puik-card aria-label="Card with picture, title, text, and action" tabindex="0">
+  <puik-card aria-label="Card with picture, title, text, and action">
     <img src="/assets/img/prestashop-slogan-bg.png" alt="PrestaShop slogan"/>
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
@@ -279,7 +279,7 @@ export const WithPictureTitleTextAndAction: StoryObj = {
   </puik-card>
 
   <!--HTML/CSS Snippet-->
-  <div class="puik-card" aria-label="Card with picture, title, text, and action" role="region" tabindex="0">
+  <div class="puik-card" aria-label="Card with picture, title, text, and action" role="region">
     <img src="/assets/img/prestashop-slogan-bg.png" />
     <h3 class="puik-h3">Card title</h3>
     <p>Card content</p>
