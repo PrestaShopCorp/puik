@@ -38,7 +38,7 @@
       :data-test="dataTest != undefined ? `leftIcon-${dataTest}` : undefined"
     />
     <span
-      v-if="$slots.default"
+      v-if="$slots.default || isCustomElement"
       class="puik-button__label"
     >
       <slot />
@@ -69,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, useId } from 'vue';
+import { computed, getCurrentInstance, inject, useId } from 'vue';
 import { useLocale } from '@prestashopcorp/puik-locale';
 import { PuikIcon, PuikSpinnerLoader } from '@prestashopcorp/puik-components';
 import { ButtonGroupKey } from '../../button-group';
@@ -77,6 +77,11 @@ import { PuikButtonVariants, PuikButtonLoaderPositions, type ButtonProps, PuikBu
 defineOptions({
   name: 'PuikButton'
 });
+
+// Rendered as a custom element (puik-web-components), the default slot is a
+// native <slot>: `$slots.default` is always undefined there, so the label is
+// kept whatever the content. Vue sets `isCE` on the custom element's root.
+const isCustomElement = !!(getCurrentInstance() as { isCE?: boolean } | null)?.isCE;
 
 const props = withDefaults(defineProps<ButtonProps>(), {
   variant: PuikButtonVariants.Primary,

@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { PuikButton, PuikIcon, ButtonProps } from '@prestashopcorp/puik-components';
 
 describe('Button tests', () => {
@@ -231,5 +232,24 @@ describe('Button tests', () => {
   it('should not apply legacy text-reverse variant styles when forceLegacyTextVariant is false', () => {
     factory({ variant: 'text-reverse', forceLegacyTextVariant: false });
     expect(findButton().classes()).not.toContain('puik-button--legacy-text-reverse');
+  });
+});
+
+describe('Button as a custom element', () => {
+  customElements.define('puik-button-spec', defineCustomElement(PuikButton));
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should keep the label slot, which $slots.default does not see in a custom element', async () => {
+    const element = document.createElement('puik-button-spec');
+    element.textContent = 'Save';
+    document.body.appendChild(element);
+    await nextTick();
+
+    const slot = element.shadowRoot?.querySelector('.puik-button__label slot');
+    expect(slot).not.toBeNull();
+    expect((slot as HTMLSlotElement).assignedNodes()[0]?.textContent).toBe('Save');
   });
 });
