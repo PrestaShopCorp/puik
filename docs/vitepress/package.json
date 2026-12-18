@@ -1,7 +1,7 @@
 {
   "name": "@prestashopcorp/puik-user-docs",
   "description": "PUIK user documentation - with Vitepress.",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "main": "index.js",
   "license": "MIT",

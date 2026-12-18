@@ -1,5 +1,36 @@
 # @prestashopcorp/puik-docs
 
+## 1.8.3
+
+### Patch Changes
+
+- Updated dependencies [853346f]
+- Updated dependencies [1d9d7c9]
+- Updated dependencies [12120e3]
+- Updated dependencies [a224027]
+- Updated dependencies [1a030cf]
+- Updated dependencies [7fb637e]
+- Updated dependencies [a40b5cb]
+- Updated dependencies [74acc7b]
+- Updated dependencies [201a5c2]
+- Updated dependencies [72d9741]
+- Updated dependencies [9a94a6c]
+- Updated dependencies [08f02c3]
+- Updated dependencies [dcbcb40]
+- Updated dependencies [2a9108d]
+- Updated dependencies [50c36a6]
+- Updated dependencies [4a73a5f]
+- Updated dependencies [8898a7b]
+- Updated dependencies [5f31d96]
+- Updated dependencies [0a7c368]
+- Updated dependencies [cc70027]
+- Updated dependencies [df16be7]
+- Updated dependencies [d57e40c]
+  - @prestashopcorp/puik-components@2.9.0
+  - @prestashopcorp/puik-theme@3.0.0
+  - @prestashopcorp/puik-resolver@10.0.0
+  - @prestashopcorp/puik-web-components@2.9.0
+
 ## 1.8.2
 
 ### Patch Changes

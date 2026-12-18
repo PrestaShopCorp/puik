@@ -1,5 +1,23 @@
 # @prestashopcorp/puik-resolver
 
+## 10.0.0
+
+### Patch Changes
+
+- 201a5c2: The `@prestashopcorp/puik-components` and `@prestashopcorp/puik-theme` peer dependencies now accept any compatible version (`^`) instead of the exact version the resolver was released with, so a new minor of the components no longer conflicts with an installed resolver.
+- Updated dependencies [12120e3]
+- Updated dependencies [1a030cf]
+- Updated dependencies [a40b5cb]
+- Updated dependencies [74acc7b]
+- Updated dependencies [9a94a6c]
+- Updated dependencies [2a9108d]
+- Updated dependencies [50c36a6]
+- Updated dependencies [5f31d96]
+- Updated dependencies [0a7c368]
+- Updated dependencies [cc70027]
+- Updated dependencies [df16be7]
+  - @prestashopcorp/puik-theme@3.0.0
+
 ## 9.0.1
 
 ### Patch Changes
