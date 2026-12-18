@@ -270,6 +270,14 @@ describe('Modal tests', () => {
     panel.dispatchEvent(handled);
     expect(wrapper.emitted('close')).toBeUndefined();
 
+    // a click outside the panel still does not close the dialog variant
+    const outside = document.body.querySelector('.puik-modal__dialogPanelContainer') as HTMLElement;
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((type) =>
+      outside.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true }))
+    );
+    await nextTick();
+    expect(wrapper.emitted('close')).toBeUndefined();
+
     panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     expect(wrapper.emitted('close')).toHaveLength(1);
 
