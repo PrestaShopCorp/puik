@@ -38,7 +38,7 @@
       :data-test="dataTest != undefined ? `leftIcon-${dataTest}` : undefined"
     />
     <span
-      v-if="$slots.default"
+      v-if="$slots.default || hasCustomElementSlot()"
       class="puik-button__label"
     >
       <slot />
@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import { computed, inject, useId } from 'vue';
+import { useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import { useLocale } from '@prestashopcorp/puik-locale';
 import { PuikIcon, PuikSpinnerLoader } from '@prestashopcorp/puik-components';
 import { ButtonGroupKey } from '../../button-group';
@@ -77,6 +78,9 @@ import { PuikButtonVariants, PuikButtonLoaderPositions, type ButtonProps, PuikBu
 defineOptions({
   name: 'PuikButton'
 });
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = withDefaults(defineProps<ButtonProps>(), {
   variant: PuikButtonVariants.Primary,

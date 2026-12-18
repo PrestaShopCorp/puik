@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { faker } from '@faker-js/faker';
 import { PuikAlert, AlertProps, PuikAlertVariants } from '@prestashopcorp/puik-components';
 import en from '@prestashopcorp/puik-locale/lang/en';
@@ -331,5 +332,37 @@ describe('Alert tests', () => {
   it('should not render the actions wrapper when there is no action', () => {
     factory();
     expect(findActions().exists()).toBeFalsy();
+  });
+});
+
+describe('Alert as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-alert-spec', defineCustomElement(PuikAlert));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the default slot as the description', async () => {
+    const element = await mountCustomElement('puik-alert-spec', 'Slotted description');
+    expect(assignedText(element, '.puik-alert__description slot')).toBe('Slotted description');
+  });
+
+  it('should not render an empty description', async () => {
+    const element = await mountCustomElement('puik-alert-spec', '');
+    expect(element.shadowRoot?.querySelector('.puik-alert__description')).toBeNull();
   });
 });

@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { faker } from '@faker-js/faker';
 import { PuikRadio, RadioProps } from '@prestashopcorp/puik-components';
 
@@ -130,5 +131,32 @@ describe('Radio tests', () => {
     });
     const [firstId, secondId] = parent.findAll('.puik-radio__input').map(i => i.attributes('id'));
     expect(firstId).not.toBe(secondId);
+  });
+});
+
+describe('Radio as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-radio-spec', defineCustomElement(PuikRadio));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the default slot as the label', async () => {
+    const element = await mountCustomElement('puik-radio-spec', 'Slotted label');
+    expect(assignedText(element, '.puik-radio__label slot')).toBe('Slotted label');
   });
 });

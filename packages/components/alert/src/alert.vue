@@ -36,7 +36,7 @@
           {{ title }}
         </h4>
         <p
-          v-if="$slots.default || description"
+          v-if="$slots.default || hasCustomElementSlot() || description"
           :id="`description-${ariaId}`"
           class="puik-alert__description"
           :data-test="
@@ -134,11 +134,15 @@ import { PuikIcon } from '@prestashopcorp/puik-components/icon';
 import { PuikLink, PuikLinkTargetVariants } from '@prestashopcorp/puik-components/link';
 import { PuikAriaLive } from '@prestashopcorp/puik-components/base/src/common';
 import { useLocale } from '@prestashopcorp/puik-locale';
+import { useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import { PuikAlertVariants, ICONS } from './alert';
 import type { AlertProps, AlertEmits } from './alert';
 defineOptions({
   name: 'PuikAlert'
 });
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = withDefaults(defineProps<AlertProps>(), {
   variant: PuikAlertVariants.Success,

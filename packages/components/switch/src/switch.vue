@@ -2,7 +2,7 @@
   <SwitchGroup>
     <div class="puik-switch__group">
       <SwitchLabel
-        v-if="$slots.default || label"
+        v-if="$slots.default || hasCustomElementSlot() || label"
         class="puik-switch__label puik-switch__label--left"
       >
         <slot>{{ label }}</slot>
@@ -28,7 +28,7 @@
         />
       </Switch>
       <SwitchLabel
-        v-if="$slots.labelRight || labelRight"
+        v-if="$slots.labelRight || hasCustomElementSlot('labelRight') || labelRight"
         class="puik-switch__label puik-switch__label--right"
       >
         <slot name="labelRight">
@@ -43,10 +43,14 @@
 import { computed } from 'vue';
 import { Switch, SwitchGroup, SwitchLabel } from '@headlessui/vue';
 import { useLocale } from '@prestashopcorp/puik-locale';
+import { useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import { type SwitchProps } from './switch';
 defineOptions({
   name: 'PuikSwitch'
 });
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = defineProps<SwitchProps>();
 const emit = defineEmits<{

@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { PuikTextarea, TextareaProps } from '@prestashopcorp/puik-components';
 
 describe('Textarea tests', () => {
@@ -114,5 +115,37 @@ describe('Textarea tests', () => {
     await wrapper.setValue(textTooLong);
     expect(findCharacterCount().text()).toContain('29/20');
     expect(wrapper.classes()).toContain('puik-textarea--count-error');
+  });
+});
+
+describe('Textarea as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-textarea-spec', defineCustomElement(PuikTextarea));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the hint slot', async () => {
+    const element = await mountCustomElement('puik-textarea-spec', '<span slot="hint">Slotted hint</span>');
+    expect(assignedText(element, '.puik-textarea__hint__text slot')).toBe('Slotted hint');
+  });
+
+  it('should render the error slot', async () => {
+    const element = await mountCustomElement('puik-textarea-spec', '<span slot="error">Slotted error</span>');
+    expect(assignedText(element, '.puik-textarea__hint__error slot')).toBe('Slotted error');
   });
 });

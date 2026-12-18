@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { PuikButton, PuikIcon, ButtonProps } from '@prestashopcorp/puik-components';
 
 describe('Button tests', () => {
@@ -231,5 +232,45 @@ describe('Button tests', () => {
   it('should not apply legacy text-reverse variant styles when forceLegacyTextVariant is false', () => {
     factory({ variant: 'text-reverse', forceLegacyTextVariant: false });
     expect(findButton().classes()).not.toContain('puik-button--legacy-text-reverse');
+  });
+});
+
+describe('Button as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-button-spec', defineCustomElement(PuikButton));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the default slot as the label', async () => {
+    const element = await mountCustomElement('puik-button-spec', 'Save');
+    expect(assignedText(element, '.puik-button__label slot')).toBe('Save');
+  });
+
+  it('should not render an empty label for an icon only button', async () => {
+    const element = await mountCustomElement('puik-button-spec', '');
+    expect(element.shadowRoot?.querySelector('.puik-button__label')).toBeNull();
+  });
+
+  it('should render the label once content is added to the element', async () => {
+    const element = await mountCustomElement('puik-button-spec', '');
+    element.append('Added later');
+    await new Promise((resolve) => setTimeout(resolve));
+    await nextTick();
+    expect(assignedText(element, '.puik-button__label slot')).toBe('Added later');
   });
 });

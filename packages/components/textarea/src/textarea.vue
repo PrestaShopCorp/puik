@@ -33,14 +33,14 @@
       />
     </div>
     <div
-      v-if="$slots.hint || hasError"
+      v-if="$slots.hint || hasCustomElementSlot('hint') || hasError"
       class="puik-textarea__hint"
       role="alert"
       aria-live="assertive"
     >
       <span
         v-show="!hideHint"
-        v-if="$slots.hint && !hasError"
+        v-if="($slots.hint || hasCustomElementSlot('hint')) && !hasError"
         class="puik-textarea__hint__text"
       ><slot name="hint" /></span>
       <div
@@ -63,7 +63,7 @@
 <script setup lang="ts">
 import { computed, useSlots, ref, watch, nextTick, onMounted } from 'vue';
 import { useVModel } from '@vueuse/core';
-import { slotIsEmpty, clamp } from '@prestashopcorp/puik-utils';
+import { slotIsEmpty, clamp, useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import { PuikIcon } from '@prestashopcorp/puik-components/icon';
 import type {  TextareaProps, TextareaEmits } from './textarea';
 
@@ -72,6 +72,9 @@ defineOptions({
 });
 
 const slots = useSlots();
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = withDefaults(defineProps<TextareaProps>(), {
   maxRows: 2,
@@ -92,7 +95,7 @@ const handleBlur = (event: FocusEvent) => {
   emit('blur', event);
 };
 
-const hasError = computed(() => props.error || slotIsEmpty(slots.error));
+const hasError = computed(() => props.error || slotIsEmpty(slots.error) || hasCustomElementSlot('error'));
 const characterLength = computed(() => internalValue.value?.length || 0);
 
 const computeHeight = () => {

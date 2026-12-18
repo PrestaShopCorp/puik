@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { PuikTooltip, TooltipProps } from '@prestashopcorp/puik-components';
 
 describe('Tooltip tests', () => {
@@ -130,5 +131,36 @@ describe('Tooltip tests', () => {
     const tooltipElement = findToolTip().element;
     expect(tooltipElement.style.maxWidth).toBe('300px');
     expect(tooltipElement.style.zIndex).toBe('2000');
+  });
+});
+
+describe('Tooltip as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-tooltip-spec', defineCustomElement(PuikTooltip));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the heading and description slots', async () => {
+    const element = await mountCustomElement(
+      'puik-tooltip-spec',
+      'Trigger<span slot="heading">Slotted heading</span><span slot="description">Slotted description</span>'
+    );
+    expect(assignedText(element, '.puik-tooltip__tip__content__heading slot')).toBe('Slotted heading');
+    expect(assignedText(element, '.puik-tooltip__tip__content__description slot')).toBe('Slotted description');
   });
 });
