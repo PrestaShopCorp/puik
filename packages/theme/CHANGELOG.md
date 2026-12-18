@@ -1,5 +1,79 @@
 # @prestashopcorp/puik-theme
 
+## 3.0.0
+
+### Major Changes
+
+- cc70027: **Breaking change:** typography utilities no longer hardcode a text color
+
+  - `puik-jumbotron`, `puik-h1` → `puik-h6`, `puik-brand-*`, `puik-body-*`, `puik-body-default-link`, `puik-monospace-*` and `puik-text-button-*` now only carry font properties, so their color is inherited from the parent
+  - The default text color is set once in the base layer, on `body` and on the web components host (`:host`)
+  - **Migration:** set the color explicitly where a specific one is required, and make sure `@prestashopcorp/puik-theme/base.css` is loaded when importing individual stylesheets
+
+### Minor Changes
+
+- 12120e3: [Modal] Add the `contentOverflowVisible` prop
+
+  - lets a dropdown or a popover opened from the modal content overflow the modal instead of being clipped
+
+- 1a030cf: [Modal] Add a `title-icon` slot: it replaces the `titleIcon` icon in the same round background, so the icon can take its own color (issue #551). The slot passes `fontSize`, the size the header expects.
+- a40b5cb: [Modal] Align the component with the Figma design kit (issue #531)
+
+  - `titleIcon` is now honoured on the `destructive` variant, which keeps `warning` as its default icon.
+  - A long title wraps on several lines instead of being truncated, and it no longer shows a tooltip. The title icon and the close button stay on its first line.
+  - The close button clickable area goes from 36 × 36 to 48 × 48.
+  - The second ("Cancel") button uses the `text` variant on the `feedback` and `destructive` variants (it used `secondary` and `tertiary`). The `dialog` variant is unchanged.
+
+- 74acc7b: [Alert] Update PuikAlert to match the new Alert Banner design
+
+  - Add `disableBackground`, which combined with the borders renders the new `outlined` style (white background + colored border) on the 4 variants
+  - Add an optional inline link below the description: `inlineLinkLabel`, `internalInlineLink`, `externalInlineLink`, `inlineLinkTarget`, `ariaLabelInlineLink` and the `clickInlineLink` event. Distinct from `linkLabel`, which remains the text button of the actions area
+  - Render the close button as a real focusable `<button>`, labelled by the new `puik.alert.closeBtnLabel` translation key (`en` and `fr`) and overridable per instance with `ariaLabelClose`
+  - Display the leading icon in a round container tinted with the alert color
+  - Switch the title typography to Body default bold instead of `puik-h3`
+  - Rework the layouts: on small screens the close button moves next to the text and the actions drop to their own full-width row
+
+  Existing props keep working, but the internal markup changed: the `puik-alert__content` wrapper is replaced by `puik-alert__icon-wrapper` and `puik-alert__actions`, and the close button is now a `button` element carrying the `puik-alert__close` class.
+
+- 9a94a6c: [Select] Add the `inlineDropdown` and `prependInputIconClass` props, hide the text caret
+
+  - `inlineDropdown` renders the dropdown in the document flow, so a modal grows with it instead of clipping it
+  - `prependInputIconClass` sets a class on the prepended icon (e.g. a text color)
+  - the select field no longer shows a text caret or a text cursor, as it cannot be typed in
+
+- 50c36a6: [Snackbar] Align the Snackbar with the Toast design kit
+
+  - Add the `reverse` and `warning` values to `PuikSnackbarVariants`
+  - Every variant now uses a light background with `primary` text, icon and close button, and `warning`, `danger` and `success` show a leading icon
+  - Typography, spacing, 450px width, drop shadow and `PuikButton` `text` action and close button aligned with the design kit
+  - The close button `aria-label` now comes from the `puik.snackbar.closeBtnLabel` locale key instead of a hardcoded English label
+
+  **Visual change:** `default`, `danger` and `success` change appearance. `default` moves from the dark `primary` background with white text to `primary-400`, and `danger` / `success` from saturated `red` / `green` with white text to light `red-100` / `green-100`; all three now use dark `primary` text, and `danger` and `success` gain a leading icon. Check any custom CSS override on `.puik-snackbar-root`.
+
+### Patch Changes
+
+- 2a9108d: [Snackbar] Fix the closed state and the slide-down swipe animation
+
+  - a snackbar that is `open` on its first render can now be closed
+  - the `slide-down` swipe-out animation plays again
+
+- 5f31d96: [Theme] Apply the small-screen body font size
+
+  The `body` font size meant for screens of 320px and less never applied: the media query read a CSS custom property, which browsers ignore, and the font size referenced a variable missing from the compiled CSS. Text now uses the `text-sm` size (14px) on those screens, as intended.
+
+- 0a7c368: [Button] Never underline the icon in the text variants
+
+  - The icon of a `text` / `text-reverse` button is no longer underlined, in any state, which makes an icon only button match the design kit
+  - `PuikButton` now wraps its default slot in a `span.puik-button__label`, which carries the underline: code targeting `.puik-button > span` or the button text node in CSS or in end-to-end selectors has to be updated
+  - An icon of a text button must be set through the `left-icon` / `right-icon` props: a `PuikIcon` placed in the default slot lands inside the label and is underlined with it
+  - The label reproduces the button's flex layout (`inline-flex`, `items-center`, the button's `gap`), so default slot content that relied on the button's gap (an icon next to a text label) keeps the spacing it had
+  - Plain HTML/CSS usage of `puik-button.css` without a `.puik-button__label` element keeps its current rendering
+
+- df16be7: Dependency updates within the current majors:
+
+  - `@prestashopcorp/puik-web-components` now requires `vue` `^3.5.47` (was `^3.5.32`), which includes the fix for a security advisory in `@vue/server-renderer`
+  - `@prestashopcorp/puik-theme` is compiled with Tailwind CSS 4.3; the generated CSS is equivalent
+
 ## 2.8.1
 
 ### Patch Changes
