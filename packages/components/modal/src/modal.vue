@@ -10,7 +10,7 @@
       <DialogPanel
         tabindex="0"
         class="puik-modal__dialogPanelContainer__dialogPanel"
-        @keydown.esc="sendCloseDialogEvent()"
+        @keydown.esc="sendCloseDialogEvent"
       >
         <header
           v-if="title"
@@ -188,9 +188,10 @@ const sendCloseModalEvent = () => {
   }
 };
 
-// The dialog variant ignores a click outside, but Escape still closes it
-const sendCloseDialogEvent = () => {
-  if (PuikModalVariants.Dialog === props.variant) {
+// The dialog variant ignores a click outside, but Escape still closes it,
+// unless a control inside the panel already handled the key (as Headless UI does)
+const sendCloseDialogEvent = (event: KeyboardEvent) => {
+  if (PuikModalVariants.Dialog === props.variant && !event.defaultPrevented) {
     emit('close');
   }
 };

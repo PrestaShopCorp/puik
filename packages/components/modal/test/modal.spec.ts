@@ -1,5 +1,8 @@
 // import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it } from 'vitest';
+import { mount } from '@vue/test-utils';
+import { describe, it, expect } from 'vitest';
+import { nextTick } from 'vue';
+import { PuikModal, PuikModalVariants } from '@prestashopcorp/puik-components';
 // import { PuikModal, PuikModalVariants, PuikModalSizes, DESTRUCTIVE_ICON_NAME, ModalProps } from '@prestashopcorp/puik-components';
 
 // @ts-expect-error Find on the Tailwindlabs/headlessui repo
@@ -252,4 +255,24 @@ describe('Modal tests', () => {
   //   expect(findSideButton().text()).toBe(sideButtonText);
   //   expect(findSideButton().attributes('data-test')).toBe('sideButton-test');
   // });
+
+  it('should emit close on Escape with the dialog variant, unless the key was already handled', async () => {
+    const wrapper = mount(PuikModal, {
+      props: { isOpen: true, title: 'Modal title', variant: PuikModalVariants.Dialog },
+      attachTo: document.body
+    });
+    // the dialog is teleported to a portal root on the next tick
+    await nextTick();
+    const panel = document.body.querySelector('.puik-modal__dialogPanelContainer__dialogPanel') as HTMLElement;
+
+    const handled = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    handled.preventDefault();
+    panel.dispatchEvent(handled);
+    expect(wrapper.emitted('close')).toBeUndefined();
+
+    panel.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(wrapper.emitted('close')).toHaveLength(1);
+
+    wrapper.unmount();
+  });
 });
