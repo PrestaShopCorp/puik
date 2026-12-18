@@ -39,7 +39,7 @@ For the moment this step is not yet automated and the following steps will need 
 
 Before creating the release, install the packages the way a consumer does, from the bump branch:
 
-1. Run `pnpm build`, then `pnpm pack:all`. It writes one tarball per package into the git-ignored `packages-tars/` folder, named `prestashopcorp-<package>-<version>-test-<n>.tgz`; the `package.json` inside keeps the real version.
+1. Run `pnpm build`, then `pnpm pack:all`. It writes one tarball per package into the git-ignored `packages-tars/` folder, named `prestashopcorp-<package>-0.0.0-test-<n>.tgz`: `<n>` is a counter kept in `packages-tars/versions.json`, and the `package.json` inside carries the real version.
 2. In a Vue 3 app outside this repository, point every `@prestashopcorp/puik-*` package at its tarball, both in `dependencies` and in `pnpm.overrides` (npm: `overrides`). The packages depend on each other at exact versions that are not on npm yet, so without the overrides the install fails or mixes versions.
 3. Check at least:
    - the app installs and builds;
