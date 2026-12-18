@@ -31,9 +31,24 @@ For the moment this step is not yet automated and the following steps will need 
 
 5. Commit the changes and create a new Pull Request to `main` branch.
 
-6. Merge Pull Request to `main` branch and then you can create a new release from github (see next step).
+6. Test the packages from this branch in a consumer app (see next step).
 
-## 2 - Use github release system
+7. Merge Pull Request to `main` branch and then you can create a new release from github (see step 3).
+
+## 2 - Test the packed packages in a consumer app
+
+Before creating the release, install the packages the way a consumer does, from the bump branch:
+
+1. Run `pnpm build`, then `pnpm pack:all`. It writes one tarball per package into the git-ignored `packages-tars/` folder, named `prestashopcorp-<package>-0.0.0-test-<n>.tgz`: `<n>` is a counter kept in `packages-tars/versions.json`, and the `package.json` inside carries the real version.
+2. In a Vue 3 app outside this repository, point every `@prestashopcorp/puik-*` package at its tarball, both in `dependencies` and in `pnpm.overrides` (npm: `overrides`). The packages depend on each other at exact versions that are not on npm yet, so without the overrides the install fails or mixes versions.
+3. Check at least:
+   - the app installs and builds;
+   - the components and stylesheets the release changes, as Vue components and as web components;
+   - the auto-imports of `puik-resolver`;
+   - an install with npm, which enforces peer dependency ranges (pnpm only warns), without `--legacy-peer-deps`.
+4. Put the app back on the published versions once done.
+
+## 3 - Use github release system
 
 You can find the link `Create a new release` on the right on this [page](https://github.com/PrestaShopCorp/puik) or you can use directly this [link](https://github.com/PrestaShopCorp/puik/releases/new).
 
@@ -42,9 +57,19 @@ Once you clicked on, you have to create a tag by clicking on `Choose a tag`, wri
 Make sure that `main` is selected as `Target`.
 
 Set the `Release title` as the version of your tag `vX.X.X` and for the description you have to click on `Generate release notes`.
+When a package takes a major version, write its breaking changes and their migration above the generated notes.
 
 And finally you can smash the `Publish release` button.
 
 The packages will be pushed to `npm` publicly.
 
 >NB: Only bumped packages with changeset are published (During version changes only the global puik package changes each time and is supposed to follow the github release number but the version numbers for individual packages are therefore not necessarily the same as the github release version).
+
+## 4 - Announce the release
+
+Once the packages are on npm (`npm view @prestashopcorp/puik version`), announce the release in the internal tech channel:
+
+- the version and the main changes, then the fixes;
+- the breaking changes and their migration, with a link to the release notes when a package takes a major version;
+- thanks to the contributors;
+- the release notes GitHub generated (`What's Changed` and the `Full Changelog` link).
