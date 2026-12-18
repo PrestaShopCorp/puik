@@ -7,7 +7,7 @@
       { 'puik-select--disabled': props.disabled }
     ]"
     :data-test="dataTest != undefined ? `select-${dataTest}` : undefined"
-    @keydown.esc="closeOptions"
+    @keydown.esc="closeOptionsOnEscape"
     @keydown.up.prevent.stop="handleKeyDown"
     @keydown.down.prevent.stop="handleKeyDown"
   >
@@ -506,6 +506,23 @@ const closeOptions = () => {
   emit('open', false);
   resetSearchQuery();
   handleDropdownPosition();
+};
+
+// Escape closes the open list and stops there, so a modal around the select stays
+// open. An option focused with the arrow keys hides with the list: the field gets
+// the focus back.
+const closeOptionsOnEscape = (event: KeyboardEvent) => {
+  if (openRef.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    const dropdown = getRoot().getElementById(`dropdown-${props.id}`);
+    if (dropdown?.contains(getRoot().activeElement)) {
+      selectRef.value
+        ?.querySelector<HTMLElement>('input[role="combobox"], button[role="combobox"]')
+        ?.focus();
+    }
+  }
+  closeOptions();
 };
 
 const selectOption = (option: OptionType) => {

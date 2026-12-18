@@ -449,6 +449,31 @@ describe('Select tests', () => {
     expect(wrapper.emitted('open')?.[0][0]).toBe(false);
   });
 
+  it('should keep Escape to itself only while the options are open', async () => {
+    factory({
+      id: 'test-select-id',
+      modelValue: selectedOptions,
+      options: [{ label: 'Option 1', value: '1' }],
+      open: true
+    }, { attachTo: document.body });
+    const pressEscape = () => {
+      const event = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+      (document.activeElement ?? wrapper.element).dispatchEvent(event);
+      return event;
+    };
+
+    // an option has the focus, as after the arrow keys
+    (wrapper.find('.puik-option').element as HTMLElement).focus();
+    expect(pressEscape().defaultPrevented).toBe(true);
+    await nextTick();
+    expect(wrapper.vm.openRef).toBe(false);
+    expect(document.activeElement?.getAttribute('role')).toBe('combobox');
+
+    // closed, Escape goes on to the page (e.g. to close a modal)
+    expect(pressEscape().defaultPrevented).toBe(false);
+    wrapper.unmount();
+  });
+
   it('should deselect an option correctly', () => {
     const options = [{ label: 'Option 1', value: '1' }, { label: 'Option 2', value: '2' }];
     factory({
