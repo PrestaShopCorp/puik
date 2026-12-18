@@ -9,7 +9,7 @@
     "playground"
   ],
   "engines": {
-    "node": ">= v20.18.3"
+    "node": ">= v20.19.0"
   },
   "scripts": {
     "cz": "git-cz",

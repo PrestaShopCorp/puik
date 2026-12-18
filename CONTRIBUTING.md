@@ -42,7 +42,7 @@ The `docs` folder contains the configuration and the global documentation of the
 
 ### Prerequisites
 
-- NodeJS: the version in [.nvmrc](.nvmrc) (`v22`). The minimum supported is `20.18.3`, and the CI runs Node 22.
+- NodeJS: the version in [.nvmrc](.nvmrc) (`v22`). The minimum supported is `20.19.0`, and the CI runs Node 22.
 - [PNPM](https://pnpm.io/) **10.34.10**, pinned in the `packageManager` field. If `pnpm -v` does not print a 10.x version, a globally installed pnpm is shadowing it: use `corepack pnpm <command>`.
 
 ### Local development
