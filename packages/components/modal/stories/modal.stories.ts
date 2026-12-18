@@ -1,5 +1,5 @@
 import { useArgs } from 'storybook/preview-api';
-import { PuikButton, PuikModal, PuikModalVariants, PuikModalSizes } from '@prestashopcorp/puik-components';
+import { PuikButton, PuikIcon, PuikModal, PuikModalVariants, PuikModalSizes } from '@prestashopcorp/puik-components';
 import type { Meta, StoryFn, Args } from '@storybook/vue3';
 import { ref } from 'vue';
 
@@ -400,6 +400,87 @@ export const Feedback = {
     @button-main="closeModal"
     @button-second="closeModal"
   >
+        `,
+        language: 'html'
+      }
+    }
+  }
+};
+
+export const CustomTitleIcon = {
+  render: () => ({
+    components: {
+      PuikButton,
+      PuikIcon,
+      PuikModal,
+    },
+    setup() {
+      const args = {
+        title: 'Custom title icon',
+        mainButtonText: 'Main button',
+        secondButtonText: 'Secondary button',
+        variant: PuikModalVariants.Feedback,
+      };
+      const isOpen = ref(false);
+
+      const openModal = () => {
+        isOpen.value = true;
+      };
+      const closeModal = () => {
+        isOpen.value = false;
+      };
+
+      return {
+        args,
+        isOpen,
+        openModal,
+        closeModal
+      };
+    },
+    template: `
+    <puik-button variant="info" @click="openModal">
+      open modal with a custom title icon
+    </puik-button>
+    <puik-modal
+      v-bind="args"
+      :is-open="isOpen"
+      @close="closeModal"
+      @button-main="closeModal"
+      @button-second="closeModal"
+    >
+      <template #title-icon="{ fontSize }">
+        <!-- In an app: class="text-ocean-blue-700". Storybook does not generate
+             the Tailwind utilities, so the story sets the token's value inline. -->
+        <puik-icon icon="cloud" :font-size="fontSize" style="color: #5c92aa" />
+      </template>
+      ${content}
+    </puik-modal>
+    `
+  }),
+
+  parameters: {
+    docs: {
+      description: {
+        story: 'The `title-icon` slot replaces the `titleIcon` icon and keeps the round background of the variant. The icon placed in it can take its own color class; the slot gives the `fontSize` the header expects (24).'
+      },
+      source: {
+        code: `
+  <!--VueJS Snippet-->
+  <puik-modal
+    title="Custom title icon"
+    mainButtonText="Main button"
+    secondButtonText="Secondary button"
+    variant="feedback"
+    :is-open="isOpen"
+    @close="closeModal"
+    @button-main="closeModal"
+    @button-second="closeModal"
+  >
+    <template #title-icon="{ fontSize }">
+      <puik-icon icon="cloud" :font-size="fontSize" class="text-ocean-blue-700" />
+    </template>
+    Content
+  </puik-modal>
         `,
         language: 'html'
       }

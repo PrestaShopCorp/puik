@@ -20,7 +20,7 @@ outline: deep
       prop: 'titleIcon',
       type: 'string',
       default: 'undefined',
-      description: 'Sets the icon name of the modal on the top left corner (from Material Symbols: https://fonts.google.com/icons)'
+      description: 'Sets the icon name of the modal on the top left corner (from Material Symbols: https://fonts.google.com/icons). For another color, use the `title-icon` slot'
     },
     {
       prop: 'mainButtonText',
@@ -193,3 +193,17 @@ const logAction = (actionName: string) => {
 ::: raw
 <DataAttributes :attributes="attributes" />
 :::
+
+### Slots
+
+- `default`: the content of the modal.
+- `title-icon`: replaces the `titleIcon` icon, in the same round background. The icon placed in it can take its own color, and the slot passes `fontSize`, the size the header expects (24):
+
+```vue
+<puik-modal title="Store environment" variant="feedback" :is-open="isOpen" @close="closeModal">
+  <template #title-icon="{ fontSize }">
+    <puik-icon icon="cloud" :font-size="fontSize" class="text-ocean-blue-700" />
+  </template>
+  Content
+</puik-modal>
+```

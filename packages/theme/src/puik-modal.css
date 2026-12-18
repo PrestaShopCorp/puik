@@ -57,6 +57,13 @@
   @apply mt-1 rounded-[9999px] p-2;
 }
 
+/* The `title-icon` slot keeps the variant's round background and default color;
+   an icon placed in it can set its own color, which wins over the inherited one.
+   `flex` drops the line box, so a 24px icon still gives the 40px circle. */
+.puik-modal__dialogPanelContainer__dialogPanel__header__icon--custom {
+  @apply flex shrink-0 items-center justify-center;
+}
+
 .puik-button.puik-modal__dialogPanelContainer__dialogPanel__header__close-button {
   @apply p-3;
 }

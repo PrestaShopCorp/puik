@@ -15,8 +15,17 @@
           v-if="title"
           class="puik-modal__dialogPanelContainer__dialogPanel__header"
         >
+          <div
+            v-if="$slots['title-icon']"
+            class="puik-modal__dialogPanelContainer__dialogPanel__header__icon puik-modal__dialogPanelContainer__dialogPanel__header__icon--custom"
+          >
+            <slot
+              name="title-icon"
+              :font-size="ICON_SIZE"
+            />
+          </div>
           <puik-icon
-            v-if="getTitleIconName"
+            v-else-if="getTitleIconName"
             class="puik-modal__dialogPanelContainer__dialogPanel__header__icon"
             :icon="getTitleIconName ?? ''"
             :font-size="ICON_SIZE"
@@ -39,7 +48,10 @@
             "
             @click="sendCloseModalEvent()"
           >
-            <puik-icon icon="close" :font-size="ICON_SIZE" />
+            <puik-icon
+              icon="close"
+              :font-size="ICON_SIZE"
+            />
           </puik-button>
         </header>
         <div
