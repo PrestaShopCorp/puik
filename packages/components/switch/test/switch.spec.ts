@@ -1,5 +1,6 @@
 import { mount, ComponentMountingOptions, VueWrapper } from '@vue/test-utils';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
+import { defineCustomElement, nextTick } from 'vue';
 import { PuikSwitch, SwitchProps } from '@prestashopcorp/puik-components';
 
 describe('Switch tests', () => {
@@ -76,5 +77,33 @@ describe('Switch tests', () => {
     await wrapper.setProps({ modelValue: true }); // Update the prop to reflect the emitted value
     await findSwitch().trigger('click');
     expect(wrapper.emitted('update:modelValue')?.[1]).toStrictEqual([false]);
+  });
+});
+
+describe('Switch as a custom element (slots without the matching prop)', () => {
+  customElements.define('puik-switch-spec', defineCustomElement(PuikSwitch));
+
+  const mountCustomElement = async (tag: string, html: string) => {
+    const element = document.createElement(tag);
+    element.innerHTML = html;
+    document.body.appendChild(element);
+    await nextTick();
+    return element;
+  };
+  const assignedText = (element: HTMLElement, selector: string) =>
+    (element.shadowRoot?.querySelector(selector) as HTMLSlotElement | null)
+      ?.assignedNodes()
+      .map((node) => node.textContent)
+      .join('')
+      .trim();
+
+  afterEach(() => {
+    document.body.innerHTML = '';
+  });
+
+  it('should render the default and labelRight slots as labels', async () => {
+    const element = await mountCustomElement('puik-switch-spec', 'Left<span slot="labelRight">Right</span>');
+    expect(assignedText(element, '.puik-switch__label--left slot')).toBe('Left');
+    expect(assignedText(element, '.puik-switch__label--right slot')).toBe('Right');
   });
 });

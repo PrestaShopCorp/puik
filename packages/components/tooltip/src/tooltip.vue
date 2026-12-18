@@ -26,32 +26,35 @@
       role="tooltip"
       :class="[
         'puik-tooltip__tip',
-      { 'puik-tooltip--visible': isVisible }
+        { 'puik-tooltip--visible': isVisible }
       ]"
       :style="{ 'z-index': isVisible ? zindex : -1, 'max-width': maxWidth ? `${maxWidth}px` : 'max-content' }"
       aria-live="polite"
       :aria-hidden="!isVisible"
+      :data-test="dataTest ? `tip-content-${dataTest}` : undefined"
       @mouseover="stayVisible"
       @mouseleave="startHideTooltip"
-      :data-test="dataTest ? `tip-content-${dataTest}` : undefined"
     >
       <div class="puik-tooltip__tip__content">
         <span
-          v-if="$slots.heading || heading"
+          v-if="$slots.heading || hasCustomElementSlot('heading') || heading"
           class="puik-tooltip__tip__content__heading"
           :data-test="dataTest ? `heading-${dataTest}` : undefined"
         >
           <slot name="heading">{{ heading }}</slot>
         </span>
         <span
-          v-if="$slots.description || description"
+          v-if="$slots.description || hasCustomElementSlot('description') || description"
           class="puik-tooltip__tip__content__description"
           :data-test="dataTest ? `description-${dataTest}` : undefined"
         >
           <slot name="description">{{ description }}</slot>
         </span>
       </div>
-      <div class="puik-tooltip__tip__arrow" data-popper-arrow></div>
+      <div
+        class="puik-tooltip__tip__arrow"
+        data-popper-arrow
+      />
     </div>
   </div>
 </template>
@@ -59,6 +62,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, useId } from 'vue';
 import { createPopper } from '@popperjs/core';
+import { useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import { PuikTooltipPositions, type TooltipProps } from './tooltip';
 import type { Instance as PopperInstance } from '@popperjs/core';
 
@@ -71,6 +75,9 @@ const tooltip = ref<HTMLElement | null>(null);
 const isVisible = ref(false);
 let popperInstance: PopperInstance | null = null;
 const id = `puik-tooltip-${useId()}`;
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = withDefaults(defineProps<TooltipProps>(), {
   position: PuikTooltipPositions.Bottom,

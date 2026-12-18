@@ -23,7 +23,7 @@
       @focus="handleFocus"
     >
     <label
-      v-if="$slots.default || label"
+      v-if="$slots.default || hasCustomElementSlot() || label"
       :id="`label-${id ?? refId}`"
       :for="id ??refId"
       class="puik-radio__label"
@@ -44,10 +44,14 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 import { useVModel } from '@vueuse/core';
+import { useCustomElementSlots } from '@prestashopcorp/puik-utils';
 import type { RadioProps } from './radio';
 defineOptions({
   name: 'PuikRadio'
 });
+
+// In a custom element, `$slots` is always empty: read the light DOM instead.
+const { hasCustomElementSlot } = useCustomElementSlots();
 
 const props = defineProps<RadioProps>();
 const emit = defineEmits<{
