@@ -396,3 +396,40 @@ describe('Snackbar swipe animation stylesheet', () => {
     );
   });
 });
+
+describe('Snackbar accessibility markup', () => {
+  const mountOpenSnackbars = async () => {
+    factory(`
+    <puik-snackbar-provider>
+      <puik-snackbar :open="true" title="First" description="description" />
+      <puik-snackbar :open="true" title="Second" description="description" />
+    </puik-snackbar-provider>
+    `, { attachTo: document.body });
+    await nextTick();
+    await nextTick();
+    return document.body.querySelector<HTMLElement>('[role="region"]');
+  };
+
+  const cleanUp = () => {
+    wrapper.unmount();
+    document.body.innerHTML = '';
+  };
+
+  it('should render the viewport and the toasts as div elements, not as a list', async () => {
+    const region = await mountOpenSnackbars();
+    const viewport = region?.querySelector('.puik-snackbar-viewport');
+    expect(viewport?.tagName).toBe('DIV');
+    const toasts = Array.from(document.body.querySelectorAll('.puik-snackbar-root'));
+    expect(toasts).toHaveLength(2);
+    toasts.forEach((toast) => expect(toast.tagName).toBe('DIV'));
+    cleanUp();
+  });
+
+  it('should keep the focus guards focusable but not hidden from assistive technology', async () => {
+    const region = await mountOpenSnackbars();
+    const guards = Array.from(region?.querySelectorAll(':scope > [tabindex="0"]') ?? []);
+    expect(guards).toHaveLength(2);
+    guards.forEach((guard) => expect(guard.hasAttribute('aria-hidden')).toBe(false));
+    cleanUp();
+  });
+});

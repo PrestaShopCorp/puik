@@ -1,7 +1,9 @@
 <template>
+  <!-- A <div>, not radix-vue's default <li>: see the viewport in snackbar-provider.vue. -->
   <ToastRoot
     v-bind="forwarded"
     :id="resolvedId"
+    as="div"
     :class="['puik-snackbar-root', `puik-snackbar-root--${variant}`, `puik-snackbar-root--swipe-${swipeAnimation}`]"
     @update:open="(openstate: boolean) => {
       if(props.onOpenChange){
