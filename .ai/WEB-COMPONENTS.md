@@ -12,7 +12,7 @@ Repository-wide rules: [CONTEXT.md](CONTEXT.md).
 ## A wrapper
 
 ```ts
-import { defineCustomElement } from 'vue';
+import { defineCustomElement } from '../utils/defineCustomElement';
 import { PuikModal } from '@prestashopcorp/puik-components';
 import type { CustomElementWithName } from '../types';
 
@@ -34,6 +34,9 @@ export default PuikModalCe;
   own file **and the file of every PUIK component it renders inside**
   (a modal renders buttons, icons and tooltips). A missing entry gives an
   unstyled part, with no error anywhere.
+- Import `defineCustomElement` from `../utils/defineCustomElement`, never from
+  `vue`: the PUIK one first gives Vue's compile-time flags their defaults, so a
+  consumer without the Vue plugin does not get a `ReferenceError` on mount.
 - `ceName` is `puik-<name>-ce`. `initAllWeb(suffix)` replaces `ce` with the
   suffix to build the tag name; consumers may also register an element under
   any name with `customElements.define` or `initCe`.

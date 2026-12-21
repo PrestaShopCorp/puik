@@ -1,4 +1,4 @@
-import { defineCustomElement } from 'vue';
+import { defineCustomElement } from '../utils/defineCustomElement';
 import { PuikModal } from '@prestashopcorp/puik-components';
 import type { CustomElementWithName } from '../types';
 
