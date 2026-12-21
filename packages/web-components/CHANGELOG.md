@@ -1,5 +1,44 @@
 # @prestashopcorp/puik-web-components
 
+## 2.9.0
+
+### Minor Changes
+
+- 8898a7b: Ship `@prestashopcorp/puik-theme` 3.0.0 and `@prestashopcorp/puik-components` 2.9.0
+
+  Both packages depend on the exact versions of the theme and the components, and the web components inline the theme CSS, so they now carry the typography color change of the theme 3.0.0 (typography classes inherit their color from the parent), and the new Alert and Snackbar designs. See the `@prestashopcorp/puik-theme` 3.0.0 changelog for the migration.
+
+### Patch Changes
+
+- df16be7: Dependency updates within the current majors:
+
+  - `@prestashopcorp/puik-web-components` now requires `vue` `^3.5.47` (was `^3.5.32`), which includes the fix for a security advisory in `@vue/server-renderer`
+  - `@prestashopcorp/puik-theme` is compiled with Tailwind CSS 4.3; the generated CSS is equivalent
+
+- d57e40c: [Alert][Radio][Switch][Textarea][Tooltip] As web components, content passed through a slot now shows without the matching attribute: the alert description, the radio and switch labels, the textarea `hint` and `error`, the tooltip `heading` and `description`. It used to be dropped unless the attribute was also set.
+- Updated dependencies [853346f]
+- Updated dependencies [1d9d7c9]
+- Updated dependencies [12120e3]
+- Updated dependencies [a224027]
+- Updated dependencies [1a030cf]
+- Updated dependencies [7fb637e]
+- Updated dependencies [a40b5cb]
+- Updated dependencies [74acc7b]
+- Updated dependencies [72d9741]
+- Updated dependencies [9a94a6c]
+- Updated dependencies [08f02c3]
+- Updated dependencies [dcbcb40]
+- Updated dependencies [2a9108d]
+- Updated dependencies [50c36a6]
+- Updated dependencies [4a73a5f]
+- Updated dependencies [5f31d96]
+- Updated dependencies [0a7c368]
+- Updated dependencies [cc70027]
+- Updated dependencies [df16be7]
+- Updated dependencies [d57e40c]
+  - @prestashopcorp/puik-components@2.9.0
+  - @prestashopcorp/puik-theme@3.0.0
+
 ## 2.8.1
 
 ### Patch Changes

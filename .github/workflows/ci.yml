@@ -61,6 +61,14 @@ jobs:
       - name: Check for a changeset 🦋
         run: |
           git fetch --no-tags origin main:refs/remotes/origin/main
+          # A version bump (`changeset version`) consumes the changesets: it deletes
+          # them and adds none, so there is nothing left to check.
+          deleted=$(git diff --name-only --diff-filter=D origin/main...HEAD -- '.changeset/*.md')
+          added=$(git diff --name-only --diff-filter=A origin/main...HEAD -- '.changeset/*.md')
+          if [ -n "$deleted" ] && [ -z "$added" ]; then
+            echo "Version bump: the changesets were consumed, nothing to check."
+            exit 0
+          fi
           pnpm exec changeset status --since=origin/main
 
       - name: Run tests 🧪
