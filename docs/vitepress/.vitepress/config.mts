@@ -28,7 +28,8 @@ export default defineConfig({
         text: 'Overview',
         collapsed: false,
         items: [
-          { text: 'Introduction', link: '/getting-started/introduction' }
+          { text: 'Introduction', link: '/getting-started/introduction' },
+          { text: 'Migration', link: '/getting-started/migration' }
         ]
       },
       {
