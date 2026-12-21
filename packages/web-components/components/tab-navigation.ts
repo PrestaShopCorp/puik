@@ -1,4 +1,5 @@
-import { type DefineComponent, defineCustomElement } from 'vue';
+import type { DefineComponent } from 'vue';
+import { defineCustomElement } from '../utils/defineCustomElement';
 import { PuikTabNavigation } from '@prestashopcorp/puik-components';
 import type { CustomElementWithName } from '../types';
 

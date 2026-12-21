@@ -1,4 +1,4 @@
-import { defineCustomElement } from 'vue';
+import { defineCustomElement } from '../utils/defineCustomElement';
 import { PuikLink } from '@prestashopcorp/puik-components';
 import type { CustomElementWithName } from '../types';
 

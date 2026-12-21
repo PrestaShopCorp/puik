@@ -30,8 +30,13 @@ $ pnpm install @prestashopcorp/puik-web-components
 The web components are built with Vue, which they import in its `esm-bundler`
 build. That build expects the bundler to replace Vue's
 [compile-time feature flags](https://vuejs.org/api/compile-time-flags).
-`@vitejs/plugin-vue` defines them for you, so a Vue application has nothing to
-do. **In a project that does not use the Vue plugin, define them yourself**:
+`@vitejs/plugin-vue` defines them for you.
+
+**Since 2.9.1, the web components give the flags Vue's default values
+themselves** when nothing defined them: a project without the Vue plugin has
+nothing to configure. Define them in your bundler only to change a value.
+
+**Up to 2.9.0, a project that does not use the Vue plugin has to define them**:
 otherwise the production build renders no web component, and every element
 throws `ReferenceError: __VUE_PROD_DEVTOOLS__ is not defined` when it mounts.
 The development server is not affected, so the problem only shows up in

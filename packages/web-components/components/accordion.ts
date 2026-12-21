@@ -1,4 +1,5 @@
-import { defineCustomElement, type DefineComponent } from 'vue';
+import type { DefineComponent } from 'vue';
+import { defineCustomElement } from '../utils/defineCustomElement';
 import { PuikAccordion } from '@prestashopcorp/puik-components';
 import type { CustomElementWithName } from '../types';
 

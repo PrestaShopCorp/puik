@@ -61,7 +61,7 @@ The close buttons of the Alert and the Snackbar read their accessible name from 
 
 ### Web components without the Vue plugin
 
-Not new in 2.9.0, but now documented: a project that uses the web components without `@vitejs/plugin-vue` must define Vue's [compile-time feature flags](https://vuejs.org/api/compile-time-flags), otherwise its production build renders no web component (`ReferenceError: __VUE_PROD_DEVTOOLS__ is not defined`). See [Bundler configuration](https://github.com/PrestaShopCorp/puik/blob/main/packages/web-components/README.md#bundler-configuration-projects-without-the-vue-plugin) in the web components README.
+Not new in 2.9.0: up to 2.9.0, a project that uses the web components without `@vitejs/plugin-vue` must define Vue's [compile-time feature flags](https://vuejs.org/api/compile-time-flags), otherwise its production build renders no web component (`ReferenceError: __VUE_PROD_DEVTOOLS__ is not defined`). See [Bundler configuration](https://github.com/PrestaShopCorp/puik/blob/main/packages/web-components/README.md#bundler-configuration-projects-without-the-vue-plugin) in the web components README. Since 2.9.1, the web components set the flags themselves: upgrading removes the need for this configuration.
 
 ## 2.6.0 (Tailwind CSS v4)
 
