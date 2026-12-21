@@ -34,6 +34,36 @@ $ yarn add @prestashopcorp/puik-web-components
 $ pnpm install @prestashopcorp/puik-web-components
 ```
 
+### Bundler configuration (projects without the Vue plugin)
+
+The web components are built with Vue, which they import in its `esm-bundler`
+build. That build expects the bundler to replace Vue's
+[compile-time feature flags](https://vuejs.org/api/compile-time-flags).
+`@vitejs/plugin-vue` defines them for you, so a Vue application has nothing to
+do. **In a project that does not use the Vue plugin, define them yourself**:
+otherwise the production build renders no web component, and every element
+throws `ReferenceError: __VUE_PROD_DEVTOOLS__ is not defined` when it mounts.
+The development server is not affected, so the problem only shows up in
+production.
+
+With Vite:
+
+```js
+// vite.config.js
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  define: {
+    __VUE_OPTIONS_API__: 'true',
+    __VUE_PROD_DEVTOOLS__: 'false',
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: 'false',
+  },
+});
+```
+
+With webpack, pass the same three entries to `webpack.DefinePlugin`; with
+Rollup, to `@rollup/plugin-replace`.
+
 ## Using Puik Web Components
 
 ### Global registration
