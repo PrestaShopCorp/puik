@@ -58,6 +58,7 @@ Make sure that `main` is selected as `Target`.
 
 Set the `Release title` as the version of your tag `vX.X.X` and for the description you have to click on `Generate release notes`.
 When a package takes a major version, write its breaking changes and their migration above the generated notes.
+Add the same migration, as a new section at the top, to the [Migration page](docs/vitepress/src/getting-started/migration.md) of the user documentation, in the version bump pull request.
 
 And finally you can smash the `Publish release` button.
 

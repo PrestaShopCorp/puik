@@ -62,7 +62,9 @@ Commit (`chore: bump versions to X.Y.Z for release`), then:
   `@prestashopcorp/puik-*` package and override pointed at its tarball, an npm
   install for the peer dependency ranges), and put the app back afterwards;
 - **draft the release notes** when a package takes a major version: its
-  breaking changes and their migration, to go above the generated notes.
+  breaking changes and their migration, to go above the generated notes, and
+  add the same migration as a new section at the top of
+  `docs/vitepress/src/getting-started/migration.md`, in the bump commit.
 
 Then stop. **Never create the GitHub release, never tag, never publish**:
 creating the release on GitHub by hand is what triggers the publish workflow.
