@@ -122,6 +122,28 @@ export default [
       ]
     }
   },
+  {
+    // A web component wrapper built with Vue's own `defineCustomElement`
+    // skips the defaults PUIK gives Vue's compile-time flags: a consumer
+    // without the Vue plugin gets a production build that renders nothing
+    // (`ReferenceError: __VUE_PROD_DEVTOOLS__ is not defined`, issue #582).
+    files: ['packages/web-components/components/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'vue',
+              importNames: ['defineCustomElement'],
+              message:
+                "Import defineCustomElement from '../utils/defineCustomElement': it sets the defaults of Vue's compile-time flags first."
+            }
+          ]
+        }
+      ]
+    }
+  },
 
   // ---------------------------------------------------------------------------
   // Per-location exceptions
